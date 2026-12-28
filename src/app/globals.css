@@ -115,7 +115,9 @@ details.faq[open] .faq-mas {
   transform: rotate(45deg);
 }
 
+/* Que ni el header ni la barra fija del celu tapen lo que recibe el foco o un ancla. */
 html {
+  scroll-padding: 76px 0 84px;
   scroll-behavior: smooth;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -132,9 +134,26 @@ html {
 }
 
 .glow {
-  box-shadow: 0 0 30px var(--glow), 0 0 60px rgba(244, 92, 36, 0.25);
+  box-shadow: 0 8px 32px -8px var(--glow);
 }
 
 .glow-text {
   text-shadow: 0 0 30px var(--glow);
+}
+
+/* Carruseles del celu: se deslizan con el dedo o con las flechas del teclado. */
+.carrusel {
+  scrollbar-width: none;
+}
+.carrusel::-webkit-scrollbar {
+  display: none;
+}
+/* La captura del hero en celu y tablet: se corta y se desvanece abajo. */
+@media (max-width: 1023px) {
+  .hero-foto {
+    height: 400px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 78%, transparent);
+    mask-image: linear-gradient(#000 78%, transparent);
+  }
 }

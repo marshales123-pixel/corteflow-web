@@ -18,14 +18,21 @@ Esta web presenta el producto, los planes y permite que barberías interesadas c
 **Fundador:** Gonzalo Guarnieri — Olivos, Buenos Aires
 **Demo live:** https://barbershopdemo-kappa.vercel.app/
 
-**Qué resuelve (solo lo que el sistema hace HOY — la landing no promete nada que no exista):**
-- La caja cuadra: planilla de papel cargada de una sola vez, en una pantalla (y la planilla imprimible), cierre del día con arqueo, sueldos y comisiones calculados, precio de lista y descuento en efectivo (también por día), propinas por MP, productos con stock al cobrar, totales por monotributo (NO factura en ARCA)
-- Cobro con QR de Mercado Pago desde el sistema — **piloto en Belgrano**: se muestra con la etiqueta "Nuevo · en prueba"
-- Reservas: web propia con la marca de la barbería (+ página SEO por sucursal), turno en 4 pasos, confirmación en pantalla + "Agregar al calendario", "Mis turnos" (cancelar/cambiar con el teléfono), reserva para dos, cumpleaños, atención sin turno
-- Clientes que vuelven: "Les toca volver" (aviso A MANO por WhatsApp), botón para pedir reseña + cartel QR, canal de cada reserva, fidelización por sede, mapa de ocupación
-- Equipo y sedes: panel del barbero desde el celu, permisos por rol, control de carga, auditoría, franquiciados
+**Qué resuelve (solo lo que el sistema hace HOY, revisado el 28/12/2026 — la landing no promete nada que no exista):**
+- La caja cuadra: planilla de papel cargada de una sola vez, en una pantalla (y la planilla imprimible), cierre del día con arqueo, sueldos y comisiones calculados, pagar la quincena junta, préstamos a barberos y retiros del dueño aparte, ganancia del mes separada en efectivo y Mercado Pago (es la cuenta del mes: NO decir que es el saldo del cajón o de la cuenta), precio de lista y descuento en efectivo (también por día y por fecha), propinas por MP, venta de productos con stock (con el corte o sueltos), totales por monotributo (NO factura en ARCA)
+- Reservas: web propia con la marca de la barbería (+ página SEO por sucursal), turno en 4 pasos, confirmación en pantalla + "Agregar al calendario", "Mis turnos" (cancelar/cambiar con el teléfono), reserva para dos, cumpleaños, atención sin turno, tienda (el cliente reserva el producto en la web y lo retira y paga en el local; sin envíos ni pago online)
+- Clientes que vuelven: tarjeta del cliente en su celu con QR (sellos o puntos, por sede; con puntos, el que vuelve antes suma más), "Les toca volver" (aviso A MANO por WhatsApp), botón para pedir reseña + cartel QR, canal de cada reserva, mapa de ocupación, estadísticas
+- Equipo y sedes: panel del barbero desde el celu, barberos que se pasan turnos y cargan gastos (por sede), permisos por rol, control de carga, auditoría, franquiciados, código en el celu además de la clave
 
-⚠️ **NO prometer (no existe hoy, nov 2026):** WhatsApp automático al reservar, recordatorio/confirmación por WhatsApp, campañas que "se mandan solas", reseñas automáticas, "el link del turno" por WhatsApp (Twilio se sacó el 05/11/2026 y el agente de WhatsApp está apagado), tienda online (está apagada), plazos de puesta en marcha ("48 hs") ni nada sobre el dominio si el cliente se va. "App" = web desde el celu (no hay app de tienda). Tampoco: "5 minutos" para la planilla (no está medido: decir "de una sola vez" / "en una pantalla"), "el más elegido" (prueba social inventada), "sin contrato" (el contrato es mes a mes con 30 días de aviso: decir "sin permanencia"), "lo resuelvo el mismo día" ni links a `/reservar` de The Bulldog (un visitante podría sacar un turno real: se muestran los videos y la home).
+⚠️ **NO prometer:**
+- **Cobro con QR de Mercado Pago desde el sistema**: no se ofrece. No se nombra en la página.
+- **WhatsApp automático incluido** (confirmación, recordatorio, asistente que saca turnos, campañas, "te extrañamos"): en prueba en The Bulldog, no incluido en los planes. Lo único permitido es la respuesta de la FAQ ("hoy no va incluido").
+- Seña online, facturación en ARCA, app de tienda ("app" = web desde el celu), envíos de productos.
+- Plazos de puesta en marcha ("48 hs"), "lo resuelvo el mismo día", ni nada sobre el dominio si el cliente se va.
+- "5 minutos" para la planilla (no está medido: "en una pantalla"), "el más elegido" (inventado), "sin contrato" (decir "sin permanencia": se avisa con 30 días), "la mensualidad se paga sola", urgencias o cupos.
+- "Los barberos no ven la caja" o "cada uno ve solo lo suyo" como regla fija: lo que ve cada barbero (solo sus turnos o toda la agenda) lo elige el dueño. Lo que sí es solo del dueño y el encargado: la ganancia del mes y los sueldos de los demás.
+- Links a `/reservar` de The Bulldog: un visitante podría sacar un turno real. Se muestran los videos y la home.
+- Nombres, teléfonos ni montos reales de The Bulldog.
 
 **Tono:** en plural ("te lo dejamos", "te exportamos", "nos escribís"), salvo el bloque de contacto ("Hablá directo con Gonzalo").
 
@@ -33,7 +40,7 @@ Esta web presenta el producto, los planes y permite que barberías interesadas c
 
 **Precios:** la ÚNICA fuente es `src/lib/precios.ts` (planes, setup, flag `SETUP_SIN_CARGO`). De ahí salen las tarjetas de Planes, la meta description, la imagen para compartir y el JSON-LD. Hoy: Básico USD 40/mes, Profesional USD 60/mes (1 sede), Multi-Sucursal USD 40/mes por sede **desde 2 sedes** (así nunca sale más barato que el Profesional); setup de lista 100/150/200, hoy sin cargo (sin fecha ni cupo: nunca escribir "por tiempo limitado"). Se cobra por sede: sin cargo por barbero ni comisión por reserva.
 
-**The Bulldog:** es el caso real (3 sedes: Olivos, Palermo, Belgrano). Se cuenta como "nació en The Bulldog / lo usamos todos los días". Nada de testimonios ni cifras inventadas; el "~10 reservas online por día en Olivos" sale de `barbershop-ms/CLAUDE.md` (medido el 13/10/2026).
+**The Bulldog:** es el caso real (3 sedes: Olivos, Palermo, Belgrano). Se cuenta como "nació en The Bulldog / lo usamos todos los días". Nada de testimonios ni cifras inventadas. **Las dos cifras de la página** (sección "De dónde sale", siempre con su período): 866 reservas online de las 3 sedes, creadas del 01/11 al 26/12/2026, y "más de 1 de cada 4 con la barbería cerrada" (242 con la sede cerrada según su horario = 27,9 %; 247 entre las 20 y las 10 h = 28,5 %). Medido en el sistema de The Bulldog el 28/12/2026. No comparar sedes entre sí. Si se vuelve a medir, cambiar número y período juntos (`Clientes.tsx` y el `turnos` de `lib/angulos.ts`).
 
 ## Identidad visual — Brand Book CorteFlow v1.0
 
@@ -53,7 +60,7 @@ Fuente de verdad: Brand Book oficial v1.0. Todos los tokens viven como CSS custo
 --ign-1:     #ef4444   inicio del gradiente (alias de --brand-red)
 --ign-2:     #f97316   fin del gradiente (alias de --brand-orange)
 --flama:     #f45c24   naranja plano SÓLIDO — íconos, bordes, highlights, botones (no es el gradiente)
---glow:      rgba(244,92,36,0.55)   resplandor cálido (usado en .glow/.glow-text)
+--glow:      rgba(244,92,36,0.55)   resplandor cálido (.glow: solo en el botón del hero y el de Contacto)
 --ok:        #34d399   semántico, éxito/confirmado
 ```
 
@@ -71,7 +78,7 @@ Tokens expuestos en `@theme inline`: `--font-sans` (DM Sans), `--font-heading` (
 
 `src/components/Logo.tsx` — anillo hexagonal ABIERTO (hexágono sin el lado derecho, forma de "C"), trazado con `stroke` en gradiente `--ign-1`→`--ign-2` y un filtro de glow suave (`feGaussianBlur` + `feMerge`). Ya no es un hexágono relleno con una "C" en texto Arial encima.
 
-`Logo.tsx` muestra `public/logo-mark-144.webp` (~5 KB, generado con sharp desde `logo-mark.png` de 322 KB, que queda como original). Se usa en el header, el contacto y el pie. Favicon: `src/app/icon.png` (64 px) y `apple-icon.png` (180 px). `public/logo.png` (1 MB) no se usa.
+`Logo.tsx` muestra `public/logo-mark-144.webp` (~5 KB, generado con sharp desde `logo-mark.png` de 322 KB, que queda como original). Se usa en el header, el contacto y el pie. Favicon: `src/app/icon.png` (64 px) y `apple-icon.png` (180 px). 
 
 ### Contraste (desvío consciente del Brand Book)
 - `--humo-2` queda en `#6f6862` (Brand Book) pero NO se usa para texto de lectura (da 3,5:1 sobre grafito); las descripciones van en `--humo`.
@@ -88,17 +95,34 @@ Cercano y directo. Le habla al dueño de la barbería, no al programador.
   ✓ "Sin papel. Sin WhatsApp caótico. Sin excusas."
   ✗ "Solución integral de gestión para establecimientos capilares."
 
-## Secciones de la landing (`src/app/page.tsx`)
+## Secciones de la landing (`src/components/Landing.tsx`)
 
-1. Header + Hero — titular, CTA de WhatsApp, "Ver la reserva en video ↓" (ancla a #asi-se-ve), datos reales ("3 sedes · 4 pasos · 1 pantalla") y una foto del asistente real
-2. Problema
-3. Funcionalidades — 4 bloques ("La caja cuadra" primero), 3–4 tarjetas grandes + "Y además" plegado
-4. Así se ve — 3 VIDEOS cortos del asistente real de The Bulldog (`public/videos/*.mp4|webm|webp`, ver abajo) + la web de The Bulldog
-5. De dónde sale (The Bulldog) · 6. Cómo funciona · 7. Planes · 8. FAQ (`<details>`, misma lista que el JSON-LD: `src/lib/faq.ts`) · 9. Contacto + Footer
+`Landing` es la página entera; la usan la home (`src/app/page.tsx`) y las versiones por anuncio.
 
-**Videos:** grabados con Playwright en `thebulldogbarbershop.com/reservar` (390×844, dpr 2, capturas de pantalla en bucle; `recordVideo` graba a 1x). NUNCA confirmar una reserva al grabar (bloquear `crear-turno` con `page.route`). `VideoCelular.tsx` no baja nada hasta que el video entra en pantalla, elige MP4 (H.264) o WebM según el navegador, se pausa al salir y con "reducir movimiento" queda en el póster.
+1. `Header` (celu: logo + "Planes"; compu: menú + botón) y `Hero` — título, un botón, el "desde USD…" y la captura de la planilla con la caja en verde
+2. `Producto` (`#asi-se-ve`) — 3 VIDEOS de la reserva, `Dueno` (`#lo-que-ves-vos`: cierre, ganancia y barbero en el celu; en la compu también la planilla) y `CtaMedio`
+3. `Features` (`#funcionalidades`) — 4 `<details>` cerrados, "La caja cuadra" primero
+4. `Clientes` (The Bulldog, con las dos cifras) · 5. `Planes` · 6. `Pasos` · 7. `FAQ` (misma lista que el JSON-LD: `src/lib/faq.ts`) · 8. `Contacto` + `Footer`
+9. `BarraDemo` — barra fija del celu y la tablet: aparece solo cuando ningún `[data-cta]` está en pantalla. **Todo botón grande de WhatsApp nuevo va dentro de un contenedor con `data-cta`.**
 
-**Medición:** `LinkMedido.tsx` manda un evento a Vercel Analytics en cada botón de WhatsApp (`click_whatsapp` con `origen`: header, hero, plan_basico…) y cada WhatsApp lleva un texto distinto (`whatsappUrl()` en `src/lib/constants.ts`). Hay que activar Analytics en el proyecto de Vercel.
+"El problema" se sacó a propósito (dic 2026): el dolor ya lo pone el anuncio y alejaba el producto y los precios.
+
+**Topes a 390 px:** página ≤ 9.300 px, Planes antes de y 4.700, botón del hero en un renglón y terminado antes de y 470. Todo encabezado de sección usa `TituloSeccion`; ancho único `max-w-6xl`; texto de lectura ≥ 15 px; táctiles ≥ 44 px.
+
+**Un título por anuncio (`/?a=caja|sueldos|turnos`):** textos en `src/lib/angulos.ts`. `next.config.ts` manda cada valor a `/v/[angulo]`, que es estática: no parpadea y conserva los `utm_*`. Cualquier otro valor muestra la home. No se indexa y su canónica es `/`. Nunca linkear a `/v/…`.
+
+**Videos:** grabados con Playwright en `thebulldogbarbershop.com/reservar` en noviembre de 2026 (390×844, dpr 2, capturas de pantalla en bucle; `recordVideo` graba a 1x). NUNCA confirmar una reserva al grabar (bloquear `crear-turno` con `page.route`). `VideoCelular.tsx` no baja nada hasta que el video entra en pantalla, elige MP4 (H.264) o WebM según el navegador, se pausa al salir y con "reducir movimiento" queda la foto de abajo.
+
+**Capturas del dueño (`public/capturas/`):** el sistema real (`barbershop-ms`) corriendo en local contra una base falsa: barbería, barberos y montos INVENTADOS, acento naranja, nada dorado, y ninguna dice "recargo" (es "precio de lista"). Nunca capturar la base de un cliente. `dueno-{planilla,cierre,ganancia,barbero}-celu.webp` (780×1688) y `dueno-{planilla,cierre}-compu.webp` (2000×1250, sin el menú lateral), WebP calidad 80. Al celu nunca se le muestra una captura de compu achicada. `cliente-reserva-celu.webp` es la foto del hero de `?a=turnos`. `public/screenshots/bulldog-web.jpg` (28/12/2026) sí es la web pública de The Bulldog.
+
+**Medición (gratis, sin cuentas ni cookies):**
+- Todo botón de WhatsApp es un `LinkWhatsApp` (`mensaje` + `origen`): cada uno lleva un texto distinto. Con `?a=` se suma "(vengo por lo de…)" y, si el link trae `utm_content` (o `utm_campaign`), "(ref: r2-sueldos)" (`src/lib/campania.ts`: a-z 0-9 - _, 40 como máximo, en memoria). Así se sabe en el chat de qué publicación vino.
+- Links para publicar: `corteflow.com/?a=sueldos&utm_source=instagram&utm_medium=organic&utm_campaign=reels-ene27&utm_content=r2-sueldos`. El `utm_content` es el nombre corto de la pieza.
+- Vercel Analytics (`Medicion.tsx`, `LinkMedido.tsx`): hay que prenderlo en Vercel. En el plan Hobby cuenta visitas pero NO los eventos de los botones. De la dirección solo salen `a` y `utm_*`.
+- Píxel de Meta o Google Analytics: no hay. Antes de sumar uno se cambia `/privacidad`.
+- El número va con el 9 (`5491167330060`) en los links wa.me; el que se lee queda sin el 9.
+
+**Privacidad:** `/privacidad` (`src/app/privacidad/page.tsx`), linkeada en el pie y en el sitemap.
 
 **SEO:** `src/lib/seo.ts` (title, description, JSON-LD Organization + WebSite + SoftwareApplication con las ofertas + FAQPage; sin aggregateRating/review). OG y Twitter: `opengraph-image.tsx` / `twitter-image.tsx` (estáticas, en el build). `sitemap.ts` y `robots.ts` con `https://corteflow.com`.
 

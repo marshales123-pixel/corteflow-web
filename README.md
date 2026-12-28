@@ -22,9 +22,11 @@ Landing institucional de **CorteFlow** ([corteflow.com](https://corteflow.com)),
 
 **SEO estructurado, no solo meta tags.** `src/lib/seo.ts` genera JSON-LD de `Organization`, `WebSite`, `SoftwareApplication` con las ofertas y `FAQPage`. Las FAQ salen de `src/lib/faq.ts`, el mismo array que renderiza la página — así el structured data nunca contradice lo que el usuario lee. Imágenes OG y Twitter generadas en build (`opengraph-image.tsx`), más `sitemap.ts` y `robots.ts`.
 
-**Videos del producto real, grabados automáticamente.** Las demos de la sección "Así se ve" se graban con Playwright contra el flujo de reserva real, a 390×844 con dpr 2. El componente `VideoCelular.tsx` no descarga nada hasta que el video entra en viewport, elige MP4 (H.264) o WebM según el navegador, pausa al salir de pantalla y respeta `prefers-reduced-motion` dejando el póster.
+**Videos del producto real, grabados automáticamente.** Las demos de la sección "Así se ve" se graban con Playwright contra el flujo de reserva real, a 390×844 con dpr 2. El componente `VideoCelular.tsx` no descarga nada hasta que el video entra en viewport, elige MP4 (H.264) o WebM según el navegador, pausa al salir de pantalla y respeta `prefers-reduced-motion` dejando la foto.
 
-**Medición por origen de click.** `LinkMedido.tsx` manda un evento a Vercel Analytics en cada CTA de WhatsApp, etiquetado con de dónde salió (header, hero, plan_basico…), y cada botón abre WhatsApp con un mensaje distinto. Permite saber qué sección convierte, no solo cuántos clicks hubo.
+**Medición sin cookies ni herramientas pagas.** Cada CTA (`LinkWhatsApp.tsx`) abre WhatsApp con un mensaje distinto y, si el link traía `utm_content`, le suma la referencia de la publicación: la conversión se lee en el propio chat. El HTML estático sale completo y la referencia se agrega al hidratar con `useSyncExternalStore`, sin mismatch.
+
+**Un título por anuncio, sin parpadeo.** `/?a=caja|sueldos|turnos` se resuelve con un rewrite a una página estática por ángulo (`src/app/v/[angulo]`), no cambiando el texto en el navegador. CLS 0 y los `utm_*` intactos.
 
 **Design system propio.** Paleta, tipografías (Sora / DM Sans / JetBrains Mono vía `next/font`) y logo definidos como tokens en `globals.css`, expuestos a Tailwind con `@theme inline`. Incluye desvíos conscientes de contraste documentados para cumplir ratios de accesibilidad.
 
@@ -35,8 +37,8 @@ Landing institucional de **CorteFlow** ([corteflow.com](https://corteflow.com)),
 ```
 src/
 ├── app/            # App Router: página, OG images, sitemap, robots
-├── components/     # Logo, VideoCelular, LinkMedido
-└── lib/            # precios.ts · faq.ts · seo.ts · constants.ts
+├── components/     # Landing y sus secciones, LinkWhatsApp, VideoCelular
+└── lib/            # precios.ts · angulos.ts · campania.ts · faq.ts · seo.ts · constants.ts
 marketing/
 └── instagram-carousel/   # Generador de carruseles 1080×1350 con Puppeteer
 ```

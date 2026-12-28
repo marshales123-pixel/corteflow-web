@@ -2,12 +2,12 @@ import { SITE_URL, INSTAGRAM_URL, WHATSAPP_NUMERO } from "@/lib/constants";
 import { PLANES, ORDEN_PLANES, DESDE_MENSUAL, mensualMinimo, textoMensual, usd } from "@/lib/precios";
 import { PREGUNTAS } from "@/lib/faq";
 
-export const TITULO = "CorteFlow — Sistema de turnos, caja y sueldos para barberías";
+export const TITULO = "CorteFlow: sistema para barberías · caja, sueldos y turnos";
 
 /** Meta description: el precio sale de lib/precios.ts (única fuente). */
-export const DESCRIPCION = `Turnos online con tu marca, caja que cuadra con tu planilla y sueldos calculados solos. Desde ${usd(DESDE_MENSUAL)}/mes.`;
+export const DESCRIPCION = `Tu caja, igual a tu planilla: si no da, te avisa antes de guardar. Sueldos calculados solos y turnos online con tu marca. Desde ${usd(DESDE_MENSUAL)}/mes.`;
 
-export const DESCRIPCION_CORTA = `Turnos online, caja que cuadra con tu planilla y sueldos calculados solos. Desde ${usd(DESDE_MENSUAL)}/mes.`;
+export const DESCRIPCION_CORTA = `La caja igual a tu planilla, los sueldos calculados solos y los turnos online con tu marca. Desde ${usd(DESDE_MENSUAL)}/mes.`;
 
 /**
  * JSON-LD en un solo @graph: Organization + WebSite + SoftwareApplication (con las

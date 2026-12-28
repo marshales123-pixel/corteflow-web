@@ -1,53 +1,51 @@
 import Image from "next/image";
 import { BULLDOG_URL } from "@/lib/constants";
 import LinkMedido from "@/components/LinkMedido";
+import MarcoNavegador from "@/components/MarcoNavegador";
+import TituloSeccion from "@/components/TituloSeccion";
 
-// Solo datos reales y medidos. Fuente: barbershop-ms/CLAUDE.md
-// ("Horarios disponibles": Olivos, 10,7 reservas online por día, medido el
-// 13/10/2026 sobre la semana 06–12/10). Nada de testimonios ni cifras inventadas.
+// Medido en el sistema de The Bulldog el 28/12/2026: reservas online creadas del 01/11 al
+// 26/12/2026: 866. Con la sede cerrada según su propio horario (domingos incluidos): 242 (27,9 %).
+// Entre las 20 y las 10 h: 247 (28,5 %).
+const datos = [
+  { valor: "Más de 1 de cada 4", texto: "reservas online entra con la barbería cerrada" },
+  { valor: "866 reservas online", texto: "en menos de dos meses, entre las 3 sedes" },
+];
+
 export default function Clientes() {
   return (
-    <section className="relative py-24 px-4 sm:px-6">
-      <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-12">
-          <p className="eyebrow mb-3">De dónde sale</p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-filo leading-tight">
-            Nació en The Bulldog, una barbería de verdad
-          </h2>
+    <section className="relative py-10 sm:py-20 lg:py-24 px-4 sm:px-6 bg-grafito">
+      <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_1.1fr] gap-x-14 gap-y-8 items-center">
+        <div>
+          <TituloSeccion
+            etiqueta="De dónde sale"
+            titulo="Nació en The Bulldog, una barbería de verdad"
+            bajada={
+              <>
+                Tres sedes en <strong className="text-filo font-medium">Olivos, Palermo y Belgrano</strong>. Ahí lo
+                usamos todos los días para los turnos, la caja y los sueldos, y cada mejora se prueba primero ahí. Hay
+                sedes donde cada barbero cobra desde su celu y otra donde se carga todo desde el mostrador: funciona de
+                las dos formas.
+              </>
+            }
+          />
+          <dl className="grid grid-cols-2 gap-6 border-t border-borde-2 pt-5">
+            {datos.map(({ valor, texto }) => (
+              <div key={valor} className="flex flex-col-reverse justify-end">
+                <dt className="mt-1 text-sm text-humo leading-snug">{texto}</dt>
+                <dd className="font-mono text-xl sm:text-2xl text-filo leading-snug text-balance">{valor}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 text-sm text-humo">Reservas online de las 3 sedes de The Bulldog, del 1/11 al 26/12/2026.</p>
         </div>
-
-        <div className="rounded-2xl border border-borde-2 bg-grafito p-6 sm:p-10 grid md:grid-cols-[auto_1fr] gap-8 items-center">
-          <div className="mx-auto md:mx-0 shrink-0 w-24 h-24 rounded-2xl bg-filo flex items-center justify-center overflow-hidden">
-            <Image src="/clients/bulldog-logo.png" alt="Logo de The Bulldog Barber Shop" width={96} height={96} className="w-20 h-20 object-contain" />
-          </div>
-          <div>
-            <p className="text-filo text-lg sm:text-xl leading-relaxed">
-              Tres sedes en <strong>Olivos, Palermo y Belgrano</strong>. Ahí lo usamos todos los días para
-              los turnos, la caja y los sueldos, y cada mejora se prueba primero ahí.
-            </p>
-            <ul className="mt-6 grid sm:grid-cols-2 gap-4">
-              <li className="rounded-xl border border-borde p-4">
-                <span className="block font-mono text-2xl gradient-text">~10 por día</span>
-                <span className="block mt-1 text-sm text-humo">
-                  reservas online solo en la sede de Olivos (medido en octubre de 2026)
-                </span>
-              </li>
-              <li className="rounded-xl border border-borde p-4">
-                <span className="block font-mono text-2xl gradient-text">3 sedes</span>
-                <span className="block mt-1 text-sm text-humo">
-                  con turnos, caja, sueldos y la planilla del día en el mismo sistema
-                </span>
-              </li>
-            </ul>
-            <LinkMedido
-              href={BULLDOG_URL}
-              evento="click_ver_bulldog"
-              origen="clientes"
-              className="mt-6 inline-flex items-center gap-1 py-2 text-flama font-semibold hover:underline underline-offset-4"
-            >
-              Ver la web de The Bulldog <span aria-hidden="true">→</span>
-            </LinkMedido>
-          </div>
+        <div>
+          <MarcoNavegador direccion="thebulldogbarbershop.com">
+            <Image src="/screenshots/bulldog-web.jpg" alt="Web de The Bulldog Barber Shop hecha con CorteFlow: su marca, sus colores y el botón Reservar turno." fill sizes="(min-width: 1024px) 590px, 100vw" className="object-cover object-top" />
+          </MarcoNavegador>
+          <LinkMedido href={BULLDOG_URL} evento="click_ver_bulldog" origen="clientes" className="mt-2 inline-flex items-center gap-1 min-h-11 text-flama font-semibold hover:underline underline-offset-4">
+            Ver la web de The Bulldog <span aria-hidden="true">→</span>
+          </LinkMedido>
         </div>
       </div>
     </section>

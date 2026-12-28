@@ -12,12 +12,10 @@ import { useEffect, useRef } from "react";
  */
 export default function VideoCelular({
   src,
-  poster,
   label,
 }: {
   /** Ruta sin extensión: se sirve .mp4 (H.264) o .webm (VP9), lo que el navegador soporte. */
   src: string;
-  poster: string;
   label: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -52,7 +50,6 @@ export default function VideoCelular({
   return (
     <video
       ref={ref}
-      poster={poster}
       muted
       loop
       playsInline

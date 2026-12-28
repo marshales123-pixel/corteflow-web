@@ -3,7 +3,7 @@ import { PLANES, ORDEN_PLANES, SETUP_SIN_CARGO, textoMensual } from "@/lib/preci
 
 // Se genera una sola vez en el build (sin runtime edge). Los precios salen de
 // lib/precios.ts, la misma fuente que la página y el JSON-LD.
-export const alt = "CorteFlow — Sistema de turnos, caja y sueldos para barberías";
+export const alt = "CorteFlow: sistema para barberías. Tu caja, igual a tu planilla.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -64,7 +64,7 @@ export default function Image() {
         </div>
 
         <div style={{ display: "flex", fontSize: 34, color: FILO, marginTop: 24, textAlign: "center" }}>
-          Turnos online, caja que cuadra y sueldos calculados solos.
+          Tu caja, igual a tu planilla. Sueldos y turnos, solos.
         </div>
 
         <div style={{ display: "flex", gap: 18, marginTop: 44 }}>
