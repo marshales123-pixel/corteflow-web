@@ -8,7 +8,13 @@ import { WhatsAppIcon } from "@/components/iconos";
 /** Alto reservado en el celu (ver `renglones` en lib/angulos.ts). Sin esto, el CLS sube a 0,146. */
 const ALTO = { 1: "min-h-[1.1em] sm:min-h-0", 2: "min-h-[2.2em] sm:min-h-0" } as const;
 
+const FOTO = {
+  src: "/capturas/dueno-planilla-celu.webp",
+  alt: "Carga de la planilla del día en CorteFlow, con datos de prueba: el total calculado coincide con el del papel.",
+};
+
 export default function Hero({ textos }: { textos: TextosHero }) {
+  const foto = textos.foto ?? FOTO;
   return (
     <section id="inicio" className="relative overflow-hidden px-4 sm:px-6 pt-[84px] sm:pt-28 lg:pt-32 lg:pb-24">
       <div
@@ -58,8 +64,8 @@ export default function Hero({ textos }: { textos: TextosHero }) {
         <div className="hero-foto flex justify-center lg:justify-end">
           <MarcoCelular className="w-[272px] sm:w-[290px]">
             <Image
-              src="/capturas/dueno-planilla-celu.webp"
-              alt="Carga de la planilla del día en CorteFlow, con datos de prueba: el total calculado coincide con el del papel."
+              src={foto.src}
+              alt={foto.alt}
               fill
               sizes="(min-width: 640px) 274px, 256px"
               loading="eager"

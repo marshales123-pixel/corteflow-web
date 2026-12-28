@@ -41,7 +41,7 @@ export default function Clientes() {
         </div>
         <div>
           <MarcoNavegador direccion="thebulldogbarbershop.com">
-            <Image src="/screenshots/bulldog-landing.jpg" alt="Web de The Bulldog Barber Shop hecha con CorteFlow: su marca, sus colores y el botón Reservar turno." fill sizes="(min-width: 1024px) 590px, 100vw" className="object-cover object-top" />
+            <Image src="/screenshots/bulldog-web.jpg" alt="Web de The Bulldog Barber Shop hecha con CorteFlow: su marca, sus colores y el botón Reservar turno." fill sizes="(min-width: 1024px) 590px, 100vw" className="object-cover object-top" />
           </MarcoNavegador>
           <LinkMedido href={BULLDOG_URL} evento="click_ver_bulldog" origen="clientes" className="mt-2 inline-flex items-center gap-1 min-h-11 text-flama font-semibold hover:underline underline-offset-4">
             Ver la web de The Bulldog <span aria-hidden="true">→</span>

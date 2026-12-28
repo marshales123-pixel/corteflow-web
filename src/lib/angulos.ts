@@ -20,6 +20,8 @@ export type TextosHero = {
   whatsapp: string;
   /** Link de al lado del botón (desde tablet). */
   ver: { texto: string; ancla: string };
+  /** Foto del hero (780×1688, datos inventados). Sin esto va la planilla. */
+  foto?: { src: string; alt: string };
 };
 
 export const HERO_COMUN: TextosHero = {
@@ -65,6 +67,10 @@ export const ANGULOS: Record<Angulo, TextosHero & { sufijo: string }> = {
     whatsapp: "Hola Gonzalo, vengo por lo de los turnos online y quiero ver CorteFlow con mi barbería",
     sufijo: " (vengo por lo de los turnos)",
     ver: { texto: "Ver la reserva en video", ancla: "#asi-se-ve" },
+    foto: {
+      src: "/capturas/cliente-reserva-celu.webp",
+      alt: "Reserva online con datos de prueba: el cliente revisa sede, día, hora, barbero y precio antes de confirmar.",
+    },
   },
 };
 
