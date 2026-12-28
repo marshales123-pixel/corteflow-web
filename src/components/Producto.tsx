@@ -1,8 +1,9 @@
 import Image from "next/image";
 import MarcoCelular from "@/components/MarcoCelular";
 import VideoCelular from "@/components/VideoCelular";
-import LinkMedido from "@/components/LinkMedido";
-import { BULLDOG_URL } from "@/lib/constants";
+import Dueno from "@/components/Dueno";
+import CtaMedio from "@/components/CtaMedio";
+import TituloSeccion from "@/components/TituloSeccion";
 
 // Videos grabados en el asistente de reserva real de The Bulldog,
 // noviembre 2026. Se navega hasta el resumen y NUNCA se confirma la reserva.
@@ -33,9 +34,9 @@ const clips = [
   },
 ];
 
-export default function Producto() {
+export default function Producto({ sufijo }: { sufijo: string }) {
   return (
-    <section id="asi-se-ve" className="relative py-24 sm:py-28 px-4 sm:px-6 overflow-hidden">
+    <section id="asi-se-ve" className="relative py-10 sm:py-20 lg:py-24 px-4 sm:px-6 overflow-hidden">
       <div
         className="absolute inset-0 pointer-events-none"
         aria-hidden="true"
@@ -46,73 +47,28 @@ export default function Producto() {
       />
 
       <div className="relative max-w-6xl mx-auto">
-        <div className="text-center mb-14">
-          <p className="eyebrow mb-3">El producto real</p>
-          <h2 className="text-4xl sm:text-5xl font-extrabold text-filo leading-tight">
-            Así se ve, en una barbería de verdad
-          </h2>
-          <p className="mt-4 text-humo text-lg max-w-2xl mx-auto">
-            La reserva online de The Bulldog, grabada tal cual está hoy. Nada de maquetas.
-          </p>
-        </div>
+        <TituloSeccion etiqueta="El producto real" titulo="Así se ve, en una barbería de verdad" bajada="Esto usan los clientes de The Bulldog para sacar turno. Grabado en el sistema real en noviembre de 2026." />
 
-        {/* En el celu: carrusel horizontal (deslizás de un paso al otro); en la compu, los tres juntos. */}
-        <ol className="-mx-4 px-4 flex gap-6 overflow-x-auto snap-x snap-mandatory pb-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 sm:gap-8 sm:overflow-visible sm:pb-0">
-          {clips.map((c, i) => (
-            <li key={c.src} className="snap-center shrink-0 w-[72vw] sm:w-auto flex flex-col items-center text-center">
-              <MarcoCelular className="w-[min(64vw,270px)]">
-                <VideoCelular src={c.src} poster={c.poster} label={c.label} />
+        <ol
+          tabIndex={0}
+          aria-label="La reserva en tres pasos"
+          className="carrusel -mx-4 px-4 scroll-px-4 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 sm:gap-8 sm:overflow-visible sm:pb-0"
+        >
+          {clips.map((c) => (
+            <li key={c.src} className="snap-start shrink-0 w-[222px] sm:w-auto">
+              <MarcoCelular className="w-full sm:max-w-[250px]">
+                {/* Foto debajo del video: es lo que se ve hasta que arranca o con "reducir movimiento". */}
+                <Image src={c.poster} alt="" fill sizes="246px" className="object-cover object-top" />
+                <VideoCelular src={c.src} label={c.label} />
               </MarcoCelular>
-              <p className="mt-6 font-mono text-sm text-flama" aria-hidden="true">
-                Paso {i + 2} de 4
-              </p>
-              <h3 className="mt-1 text-filo font-bold text-lg">{c.titulo}</h3>
-              <p className="mt-2 text-humo text-sm leading-relaxed max-w-[18rem]">{c.desc}</p>
+              <h3 className="mt-4 text-filo font-bold text-lg">{c.titulo}</h3>
+              <p className="mt-1 text-humo text-[15px] leading-relaxed">{c.desc}</p>
             </li>
           ))}
         </ol>
-        <p className="sm:hidden mt-2 text-center text-xs text-humo" aria-hidden="true">
-          Deslizá para ver los 3 pasos →
-        </p>
 
-        <div className="mt-16 grid lg:grid-cols-[1.4fr_1fr] gap-8 items-center">
-          <div className="rounded-2xl border border-borde-2 bg-grafito overflow-hidden">
-            <div className="flex items-center gap-2 px-4 py-3 border-b border-borde" aria-hidden="true">
-              <div className="flex gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-borde-2" />
-                <span className="w-2.5 h-2.5 rounded-full bg-borde-2" />
-                <span className="w-2.5 h-2.5 rounded-full bg-borde-2" />
-              </div>
-              <div className="flex-1 mx-2 bg-grafito-2 rounded-md px-3 py-1 text-xs text-humo text-left">
-                thebulldogbarbershop.com
-              </div>
-            </div>
-            <div className="relative aspect-[1280/900]">
-              <Image
-                src="/screenshots/bulldog-landing.jpg"
-                alt="Web de The Bulldog Barber Shop hecha con CorteFlow: su marca, sus colores y el botón Reservar turno."
-                fill
-                sizes="(min-width: 1024px) 640px, 100vw"
-                className="object-cover object-top"
-              />
-            </div>
-          </div>
-          <div className="text-center lg:text-left">
-            <h3 className="text-filo font-extrabold text-2xl sm:text-3xl">Tu web, con tu marca</h3>
-            <p className="mt-3 text-humo leading-relaxed">
-              Así queda la web de The Bulldog: sus colores, su logo y sus sedes. La tuya se arma igual,
-              con tu nombre, tus fotos y tus precios, y con una página por sucursal para salir en Google.
-            </p>
-            <LinkMedido
-              href={BULLDOG_URL}
-              evento="click_ver_bulldog"
-              origen="asi_se_ve"
-              className="mt-5 inline-flex items-center gap-1 py-3 text-flama font-semibold hover:underline underline-offset-4"
-            >
-              Ver la web de The Bulldog <span aria-hidden="true">→</span>
-            </LinkMedido>
-          </div>
-        </div>
+        <Dueno />
+        <CtaMedio sufijo={sufijo} />
       </div>
 
       <div className="absolute bottom-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-borde-2 to-transparent" aria-hidden="true" />

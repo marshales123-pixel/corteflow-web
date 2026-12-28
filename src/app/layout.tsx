@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Sora, DM_Sans, JetBrains_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
 import { SITE_URL } from "@/lib/constants";
-import { TITULO, DESCRIPCION, DESCRIPCION_CORTA, jsonLd } from "@/lib/seo";
+import { TITULO, DESCRIPCION, DESCRIPCION_CORTA } from "@/lib/seo";
+import Medicion from "@/components/Medicion";
 import "./globals.css";
 
 const sora = Sora({
@@ -21,6 +21,8 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   weight: ["500"],
+  // Solo datos y precios: no compite con la primera pantalla.
+  preload: false,
 });
 
 // La imagen para compartir (og:image y twitter:image) la ponen solos
@@ -74,14 +76,8 @@ export default function RootLayout({
       className={`${sora.variable} ${dmSans.variable} ${jetbrainsMono.variable} antialiased`}
     >
       <body className="min-h-screen bg-[var(--navaja)] text-[var(--filo)]">
-        <script
-          type="application/ld+json"
-          // "<" escapado: nada del texto puede cerrar el <script>.
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()).replace(/</g, "\\u003c") }}
-        />
         {children}
-        {/* Vercel Web Analytics: visitas + eventos de los botones (LinkMedido). Hay que activarlo en Vercel → Analytics. */}
-        <Analytics />
+        <Medicion />
       </body>
     </html>
   );
