@@ -5,9 +5,9 @@ import { PREGUNTAS } from "@/lib/faq";
 export const TITULO = "CorteFlow: sistema para barberías · caja, sueldos y turnos";
 
 /** Meta description: el precio sale de lib/precios.ts (única fuente). */
-export const DESCRIPCION = `Tu caja, igual a tu planilla: si no da, te avisa antes de guardar. Sueldos calculados solos y turnos online con tu marca. Desde ${usd(DESDE_MENSUAL)}/mes.`;
+export const DESCRIPCION = `Tu caja, igual a tu planilla: si el efectivo no da, te avisa antes de guardar. Sueldos calculados solos y turnos online con tu marca. Desde ${usd(DESDE_MENSUAL)}/mes.`;
 
-export const DESCRIPCION_CORTA = `La caja igual a tu planilla, los sueldos calculados solos y los turnos online con tu marca. Desde ${usd(DESDE_MENSUAL)}/mes.`;
+export const DESCRIPCION_CORTA = `Pasás la planilla de papel y la caja y los sueldos se calculan solos. Te lo dejamos cargado nosotros. Desde ${usd(DESDE_MENSUAL)}/mes.`;
 
 /**
  * JSON-LD en un solo @graph: Organization + WebSite + SoftwareApplication (con las

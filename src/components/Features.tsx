@@ -1,3 +1,4 @@
+import Recortes from "@/components/Recortes";
 import TituloSeccion from "@/components/TituloSeccion";
 import {
   ArrowLeftRight,
@@ -18,7 +19,6 @@ import {
   Globe,
   HandCoins,
   LayoutGrid,
-  Lock,
   NotebookPen,
   Printer,
   Receipt,
@@ -39,18 +39,17 @@ import {
 type Item = { icon: LucideIcon; title: string; desc: string };
 type Bloque = { id: string; nombre: string; bajada: string; destacadas: Item[]; ademas: Item[] };
 
-// Orden: lo que nadie más hace (la caja, los sueldos y la planilla) va primero.
-// Reservar online lo hace cualquiera.
+// Orden: primero la caja y los sueldos, después el equipo y las sedes, y al final los clientes.
 const bloques: Bloque[] = [
   {
     id: "caja",
-    nombre: "La caja cuadra",
-    bajada: "Efectivo, Mercado Pago, propinas, gastos y sueldos: lo mismo que anotás en el papel.",
+    nombre: "La caja y los sueldos",
+    bajada: "Pasás la planilla, ves si el efectivo da y queda calculado lo de cada barbero.",
     destacadas: [
       {
         icon: FileSpreadsheet,
         title: "La planilla del día, en una sola pantalla",
-        desc: "A la noche pasás todo de una: cortes por barbero y medio de pago, pagos, propinas y gastos. Ponés la caja total del papel y, si no da, te avisa antes de guardar.",
+        desc: "A la noche pasás todo de una: cortes por barbero y medio de pago, pagos, propinas y gastos. Ponés la caja total del papel y, si el efectivo no da, te avisa antes de guardar.",
       },
       {
         icon: ClipboardList,
@@ -60,12 +59,12 @@ const bloques: Bloque[] = [
       {
         icon: Wallet,
         title: "Sueldos calculados solos",
-        desc: "Lo de cada barbero por sus cortes, con el plus del encargado, los feriados, la comisión por productos y los adelantos descontados. Revisás y registrás el pago de toda la quincena junta.",
+        desc: "El porcentaje de cada barbero por sus cortes, más la comisión por productos y menos los adelantos. Revisás y dejás anotado el pago de toda la quincena junta.",
       },
       {
         icon: Banknote,
         title: "Cuánto quedó en efectivo y cuánto en Mercado Pago",
-        desc: "La ganancia del mes separada en dos, con los gastos y los sueldos pagados ya descontados. Es la cuenta del mes, no el saldo del banco.",
+        desc: "La ganancia del mes separada en dos, con los gastos y los sueldos pagados ya descontados. Es la cuenta del mes, no lo que hay hoy en el cajón ni en el banco.",
       },
     ],
     ademas: [
@@ -98,6 +97,50 @@ const bloques: Bloque[] = [
         icon: Receipt,
         title: "Cuánto facturó cada monotributo",
         desc: "Separa a qué CUIT va cada cobro. No emite facturas: te da los totales para tu contador.",
+      },
+    ],
+  },
+  {
+    id: "equipo",
+    nombre: "Tu equipo y tus sedes",
+    bajada: "Ves qué sede no cargó el día y quién cambió cada turno, aunque no estés en el local.",
+    destacadas: [
+      {
+        icon: Smartphone,
+        title: "Tus barberos, desde el celu",
+        desc: "Sin bajar nada: entran con su usuario, ven su agenda y cuánto llevan ganado hoy, y cobran en 2 toques. Vos elegís si cada barbero ve solo lo suyo o toda la agenda; lo que ganan los demás no lo ve.",
+      },
+      {
+        icon: LayoutGrid,
+        title: "Sabés qué sede no cargó",
+        desc: "Una grilla con los últimos 7 días de cada sede: ves si un día quedó sin cargar o si la caja dio diferencia.",
+      },
+      {
+        icon: ClipboardCheck,
+        title: "Ves los cortes raros",
+        desc: "Marca los que quedaron sin barbero, sin medio de pago o en $0, y guarda quién cambió cada turno y cuándo.",
+      },
+    ],
+    ademas: [
+      {
+        icon: ArrowLeftRight,
+        title: "Si lo atiende otro, se pasa el turno",
+        desc: "El barbero que lo termina atendiendo se pone el turno a su nombre y lo cobra él. Lo prendés por sede.",
+      },
+      {
+        icon: NotebookPen,
+        title: "Gastos y propinas desde el celu",
+        desc: "El barbero los anota en el momento, con topes. Corregir o borrar queda para el encargado. Lo prendés por sede.",
+      },
+      {
+        icon: Building2,
+        title: "Varias sedes, un solo lugar",
+        desc: "Las ves todas juntas o de a una. Si tenés franquicias, cada franquiciado ve solo la suya.",
+      },
+      {
+        icon: RefreshCw,
+        title: "Las mejoras te llegan solas",
+        desc: "El sistema se actualiza sin que hagas nada, y las mejoras de tu plan no se cobran aparte.",
       },
     ],
   },
@@ -152,8 +195,8 @@ const bloques: Bloque[] = [
   },
   {
     id: "vuelven",
-    nombre: "Más motivos para volver",
-    bajada: "Sabés quién se está yendo, le das una razón para volver y ves de dónde llegan los nuevos.",
+    nombre: "Que el cliente vuelva",
+    bajada: "Te marca quién se atrasó para que le escribas, y lleva su tarjeta de sellos o puntos.",
     destacadas: [
       {
         icon: ScanLine,
@@ -189,91 +232,48 @@ const bloques: Bloque[] = [
       },
       {
         icon: Search,
-        title: "Google Analytics y Search Console",
-        desc: "Ves cuánta gente visita tu web y desde dónde llega. Queda configurado en el arranque.",
-      },
-    ],
-  },
-  {
-    id: "equipo",
-    nombre: "Tu equipo y tus sedes",
-    bajada: "Cada uno entra con su usuario y vos ves todo, aunque no estés en el local.",
-    destacadas: [
-      {
-        icon: Smartphone,
-        title: "Tus barberos, desde el celu",
-        desc: "Sin bajar nada: entran con su usuario, ven su agenda y cuánto llevan ganado hoy, y cobran en 2 toques. Vos elegís si cada barbero ve solo lo suyo o toda la agenda; lo que ganan los demás no lo ve.",
-      },
-      {
-        icon: LayoutGrid,
-        title: "Sabés qué sede no cargó",
-        desc: "Una grilla con los últimos 7 días de cada sede: ves si un día quedó sin cargar o si la caja dio diferencia.",
-      },
-      {
-        icon: ClipboardCheck,
-        title: "Ves los cortes raros",
-        desc: "Marca los que quedaron sin barbero, sin medio de pago o en $0, y guarda quién cambió cada turno y cuándo.",
-      },
-    ],
-    ademas: [
-      {
-        icon: ArrowLeftRight,
-        title: "Si lo atiende otro, se pasa el turno",
-        desc: "El barbero que lo termina atendiendo se pone el turno a su nombre y lo cobra él. Lo prendés por sede.",
-      },
-      {
-        icon: NotebookPen,
-        title: "Gastos y propinas desde el celu",
-        desc: "El barbero los anota en el momento, con topes. Corregir o borrar queda para el encargado. Lo prendés por sede.",
-      },
-      {
-        icon: Lock,
-        title: "Permisos por rol",
-        desc: "El dueño ve todo; el encargado, la caja y los gastos de su sede; y vos elegís si cada barbero ve solo sus turnos o toda la agenda.",
-      },
-      {
-        icon: Building2,
-        title: "Varias sedes, un solo lugar",
-        desc: "Las ves todas juntas o de a una. Si tenés franquicias, cada franquiciado ve solo la suya.",
-      },
-      {
-        icon: RefreshCw,
-        title: "Las mejoras te llegan solas",
-        desc: "El sistema se actualiza sin que hagas nada, y las mejoras de tu plan no se cobran aparte.",
+        title: "Cuánta gente entra a tu web",
+        desc: "Y desde dónde llega. Te lo dejamos configurado.",
       },
     ],
   },
 ];
 
-export default function Features() {
+export default function Features({ turnosPrimero }: { turnosPrimero: boolean }) {
   return (
-    <section id="funcionalidades" className="relative py-10 sm:py-20 lg:py-24 px-4 sm:px-6">
+    <section id="funcionalidades" className="relative px-4 pt-11 pb-10 sm:px-6 sm:py-20 lg:py-24">
       <div className="max-w-6xl mx-auto">
-        <TituloSeccion
-          etiqueta="Funcionalidades"
-          titulo="Lo que tu barbería necesita, en serio"
-          bajada="Turnos online los hace cualquiera. Esto está pensado para cómo se trabaja en una barbería argentina: planilla de papel, efectivo, Mercado Pago y barberos a comisión."
-        />
-        <div className="faq grid gap-3 lg:grid-cols-2 lg:gap-5 lg:items-start">
-          {bloques.map((b) => (
-            <details key={b.id} className="rounded-2xl border border-borde bg-grafito hover:border-borde-2 open:border-borde-2">
-              <summary className="flex items-start justify-between gap-4 p-5 sm:p-6 cursor-pointer select-none rounded-2xl">
-                <div>
-                  <h3 className="text-filo font-bold text-lg sm:text-xl leading-snug">{b.nombre}</h3>
-                  <p className="mt-1 text-humo text-[15px] leading-relaxed">{b.bajada}</p>
-                </div>
-                <span className="faq-mas text-flama text-2xl leading-none shrink-0 transition-transform duration-200" aria-hidden="true">+</span>
-              </summary>
-              <ul className="grid gap-4 px-5 sm:px-6 pb-6">
-                {[...b.destacadas, ...b.ademas].map(({ icon: Icon, title, desc }) => (
-                  <li key={title} className="flex gap-3">
-                    <Icon className="w-5 h-5 text-flama shrink-0 mt-0.5" aria-hidden="true" />
-                    <p className="text-[15px] leading-relaxed text-humo"><span className="text-filo font-semibold">{title}.</span> {desc}</p>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          ))}
+        <TituloSeccion margen="mb-[22px] lg:mb-10" titulo="Esto es lo que ves vos" bajada="Pantallas reales, con datos de prueba." />
+        <Recortes />
+
+        <div className="mt-9 sm:mt-14 lg:mt-20 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:items-start lg:gap-x-[72px]">
+          <TituloSeccion
+            nivel="h3"
+            margen="mb-[18px] lg:mb-0"
+            titulo={turnosPrimero ? "Además de los turnos, la caja y los sueldos" : "Turnos online los hace cualquiera"}
+            bajada="Esto es para la barbería que anota en papel, cobra en efectivo y por Mercado Pago, y paga a comisión."
+          />
+          <div className="faq border-b border-borde-2">
+            {bloques.map((b) => (
+              <details key={b.id} className="border-t border-borde-2">
+                <summary className="flex min-h-[72px] lg:min-h-[84px] cursor-pointer select-none items-center justify-between gap-4 py-3">
+                  <div>
+                    <h4 className="text-lg lg:text-xl font-bold leading-snug text-filo">{b.nombre}</h4>
+                    <p className="text-[15px] leading-[1.4] text-humo">{b.bajada}</p>
+                  </div>
+                  <span className="faq-mas text-flama text-2xl leading-none shrink-0 transition-transform duration-200" aria-hidden="true">+</span>
+                </summary>
+                <ul className="grid gap-4 pt-1 pb-6">
+                  {[...b.destacadas, ...b.ademas].map(({ icon: Icon, title, desc }) => (
+                    <li key={title} className="flex gap-3">
+                      <Icon className="w-5 h-5 text-flama shrink-0 mt-0.5" aria-hidden="true" />
+                      <p className="text-[15px] leading-relaxed text-humo"><span className="text-filo font-semibold">{title}.</span> {desc}</p>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </div>
         </div>
       </div>
     </section>

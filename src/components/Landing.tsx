@@ -8,7 +8,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Pasos from "@/components/Pasos";
 import Planes from "@/components/Planes";
-import Producto from "@/components/Producto";
+import Planilla from "@/components/Planilla";
 import { ANGULOS, HERO_COMUN, type Angulo } from "@/lib/angulos";
 import { jsonLd } from "@/lib/seo";
 
@@ -16,6 +16,8 @@ import { jsonLd } from "@/lib/seo";
 export default function Landing({ angulo }: { angulo?: Angulo }) {
   const textos = angulo ? ANGULOS[angulo] : HERO_COMUN;
   const sufijo = angulo ? ANGULOS[angulo].sufijo : "";
+  // El que llega por el anuncio de turnos ve primero la reserva; los demás, la caja.
+  const turnosPrimero = angulo === "turnos";
   return (
     <>
       <script
@@ -26,9 +28,10 @@ export default function Landing({ angulo }: { angulo?: Angulo }) {
       <Header sufijo={sufijo} />
       <main id="contenido" tabIndex={-1} className="outline-none">
         <Hero textos={textos} />
-        <Producto sufijo={sufijo} />
-        <Features />
-        <Clientes />
+        {turnosPrimero && <Clientes />}
+        <Planilla sufijo={sufijo} />
+        <Features turnosPrimero={turnosPrimero} />
+        {!turnosPrimero && <Clientes />}
         <Planes sufijo={sufijo} />
         <Pasos />
         <FAQ />

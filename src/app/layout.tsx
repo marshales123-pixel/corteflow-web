@@ -14,7 +14,8 @@ const sora = Sora({
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  // 600 y 700 también: sin ellos el navegador engorda la 500 a la fuerza en botones y títulos chicos.
+  weight: ["400", "500", "600", "700"],
 });
 
 const jetbrainsMono = JetBrains_Mono({

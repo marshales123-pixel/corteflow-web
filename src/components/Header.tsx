@@ -4,8 +4,8 @@ import LinkWhatsApp from "@/components/LinkWhatsApp";
 import { WhatsAppIcon } from "@/components/iconos";
 
 const enlaces = [
-  { href: "#asi-se-ve", texto: "Así se ve" },
   { href: "#funcionalidades", texto: "Qué hace" },
+  { href: "#reserva", texto: "Turnos" },
   { href: "#planes", texto: "Planes" },
   { href: "#preguntas", texto: "Preguntas" },
 ];
