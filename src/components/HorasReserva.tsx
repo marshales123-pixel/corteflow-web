@@ -19,7 +19,7 @@ export default function HorasReserva() {
           A las 11 de la noche también te reservan
         </p>
         <p className="mt-2 text-[15px] text-humo leading-snug">
-          Más de 1 de cada 4 reservas entra entre las 20 y las 10. Cada barra es una hora del día.
+          Más de 1 de cada 4 reservas online se saca entre las 8 de la noche y las 10 de la mañana.
         </p>
       </figcaption>
       <div className="mt-5 flex text-[15px] text-humo" aria-hidden="true">

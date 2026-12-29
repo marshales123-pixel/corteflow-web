@@ -7,8 +7,7 @@ import TituloSeccion from "@/components/TituloSeccion";
 
 // Medido en el sistema de The Bulldog el 29/12/2026: 1.650 clientes activos con teléfono distinto;
 // 2.103 reservas online creadas desde el 15/06/2026; 9 barberos activos en 3 sedes.
-// NO publicar el total de cortes ni los cortes por mes: con el precio de su web, cualquiera saca
-// cuánto factura. Tampoco comparar sedes entre sí.
+// No publicar cortes totales ni por mes, ni comparar sedes entre sí.
 const datos = [
   { valor: "+1.600", texto: "clientes en la base" },
   { valor: "+2.000", texto: "reservas online desde junio" },
@@ -48,7 +47,7 @@ export default function Clientes() {
           {datos.map(({ valor, texto }) => (
             <div key={texto} className="flex flex-col-reverse justify-end">
               <dt className="mt-1 text-[15px] sm:text-lg text-humo leading-snug">{texto}</dt>
-              <dd className="font-heading font-extrabold text-[28px] sm:text-5xl lg:text-6xl text-filo leading-none tracking-tight">{valor}</dd>
+              <dd className="font-heading font-extrabold text-2xl min-[360px]:text-[28px] sm:text-5xl lg:text-6xl text-filo leading-none tracking-tight">{valor}</dd>
             </div>
           ))}
         </dl>

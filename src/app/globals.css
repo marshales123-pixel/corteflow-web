@@ -168,7 +168,7 @@ html {
     .hora-noche {
       animation: prender linear both;
       animation-timeline: --horas;
-      animation-range: entry 90% cover 45%;
+      animation-range: entry 60% cover 28%;
     }
   }
 }
