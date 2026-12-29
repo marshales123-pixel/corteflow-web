@@ -5,21 +5,42 @@ import { DESDE_MENSUAL, usd } from "@/lib/precios";
 import LinkWhatsApp from "@/components/LinkWhatsApp";
 import { WhatsAppIcon } from "@/components/iconos";
 
-/** Barra fija del celu (< lg): aparece cuando ningún botón grande de WhatsApp ([data-cta]) está en pantalla. */
+/**
+ * Barra fija del celu (< lg): aparece cuando ningún botón grande de WhatsApp ([data-cta]) está en
+ * pantalla. Si tocan la planilla de ejemplo ([data-planilla]) se corre, y vuelve cuando la pasan.
+ */
 export default function BarraDemo({ sufijo }: { sufijo: string }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    const planilla = document.querySelector("[data-planilla]");
     const aLaVista = new Set<Element>();
+    let usandoPlanilla = false;
+    const decidir = () => setVisible(aLaVista.size === 0 && !usandoPlanilla);
+
     const obs = new IntersectionObserver((entradas) => {
       for (const e of entradas) {
-        if (e.isIntersecting) aLaVista.add(e.target);
+        if (e.target === planilla) usandoPlanilla &&= e.isIntersecting;
+        else if (e.isIntersecting) aLaVista.add(e.target);
         else aLaVista.delete(e.target);
       }
-      setVisible(aLaVista.size === 0);
-    });
-    document.querySelectorAll("[data-cta]").forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
+      decidir();
+      // Lo que quedó tapado por el encabezado fijo ya no está a la vista.
+    }, { rootMargin: "-60px 0px 0px 0px" });
+    document.querySelectorAll("[data-cta], [data-planilla]").forEach((el) => obs.observe(el));
+
+    // "click" y no "pointerdown": deslizar la página con el dedo sobre la planilla no es usarla.
+    const usar = () => {
+      usandoPlanilla = true;
+      decidir();
+    };
+    planilla?.addEventListener("click", usar);
+    planilla?.addEventListener("focusin", usar);
+    return () => {
+      obs.disconnect();
+      planilla?.removeEventListener("click", usar);
+      planilla?.removeEventListener("focusin", usar);
+    };
   }, []);
 
   return (

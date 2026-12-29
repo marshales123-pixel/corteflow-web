@@ -95,7 +95,7 @@ export default function Image() {
         </div>
 
         {SETUP_SIN_CARGO && (
-          <div style={{ display: "flex", marginTop: 22, color: "#34d399", fontSize: 22 }}>Hoy la puesta en marcha es gratis</div>
+          <div style={{ display: "flex", marginTop: 22, color: "#34d399", fontSize: 22 }}>La puesta en marcha es gratis</div>
         )}
       </div>
     ),

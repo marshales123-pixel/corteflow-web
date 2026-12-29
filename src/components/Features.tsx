@@ -64,7 +64,7 @@ const bloques: Bloque[] = [
       {
         icon: Banknote,
         title: "Cuánto quedó en efectivo y cuánto en Mercado Pago",
-        desc: "La ganancia del mes separada en dos, con los gastos y los sueldos pagados ya descontados. Es la cuenta del mes, no el saldo del banco.",
+        desc: "La ganancia del mes separada en dos, con los gastos y los sueldos pagados ya descontados. Es la cuenta del mes, no lo que hay hoy en el cajón ni en el banco.",
       },
     ],
     ademas: [
@@ -239,7 +239,7 @@ const bloques: Bloque[] = [
   },
 ];
 
-export default function Features() {
+export default function Features({ turnosPrimero }: { turnosPrimero: boolean }) {
   return (
     <section id="funcionalidades" className="relative px-4 pt-11 pb-10 sm:px-6 sm:py-20 lg:py-24">
       <div className="max-w-6xl mx-auto">
@@ -250,7 +250,7 @@ export default function Features() {
           <TituloSeccion
             nivel="h3"
             margen="mb-[18px] lg:mb-0"
-            titulo="Turnos online los hace cualquiera"
+            titulo={turnosPrimero ? "Además de los turnos, la caja y los sueldos" : "Turnos online los hace cualquiera"}
             bajada="Esto es para la barbería que anota en papel, cobra en efectivo y por Mercado Pago, y paga a comisión."
           />
           <div className="faq border-b border-borde-2">

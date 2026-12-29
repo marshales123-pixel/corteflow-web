@@ -28,7 +28,7 @@ export const HERO_COMUN: TextosHero = {
   h1: ["Pasás la planilla de papel.", "La caja y los sueldos se calculan solos."],
   renglones: [2, 2],
   bajada:
-    "Si el efectivo no da con el papel, te avisa antes de guardar. Tus clientes reservan desde tu web, con tu marca. Y te lo dejamos cargado nosotros.",
+    "Es un sistema para barberías: si el efectivo no da con el papel, te avisa antes de guardar. Tus clientes reservan desde tu web, con tu marca. Y te lo dejamos cargado nosotros.",
   cta: "Quiero verlo con mi barbería",
   whatsapp: "Hola Gonzalo, vi la web de CorteFlow y quiero verlo con mi barbería",
   ver: { texto: "Ver lo que ve el dueño", ancla: "#lo-que-ves-vos" },
@@ -42,7 +42,7 @@ export const ANGULOS: Record<Angulo, TextosHero & { sufijo: string }> = {
     h1: ["Tu caja, igual a tu planilla.", "Y si no da, te avisa."],
     renglones: [2, 1],
     bajada:
-      "Pasás el día entero en una pantalla: cortes por barbero y medio de pago, pagos, propinas y gastos. Si el efectivo no da con el papel, te avisa antes de guardar.",
+      "La planilla del día entra en una sola pantalla: cortes por barbero y medio de pago, pagos, propinas y gastos. Si el efectivo no da con el papel, el sistema te avisa antes de guardar.",
     cta: "Quiero ver cómo cierra la caja",
     whatsapp: "Hola Gonzalo, vengo por lo de la caja y quiero ver CorteFlow con mi barbería",
     sufijo: " (vengo por lo de la caja)",
@@ -62,7 +62,7 @@ export const ANGULOS: Record<Angulo, TextosHero & { sufijo: string }> = {
     h1: ["Tus clientes reservan solos.", "Aunque esté cerrado."],
     renglones: [2, 1],
     bajada:
-      "Tu web con tu marca y tus precios: el cliente saca turno en 4 pasos, a cualquier hora. En The Bulldog, más de 1 de cada 4 reservas online entra con la barbería cerrada.",
+      "Un sistema con tu web y tu marca: reservan en 4 pasos, a cualquier hora. En The Bulldog, más de 1 de cada 4 reservas online entra entre las 8 de la noche y las 10 de la mañana.",
     cta: "Quiero mi web con turnos",
     whatsapp: "Hola Gonzalo, vengo por lo de los turnos online y quiero ver CorteFlow con mi barbería",
     sufijo: " (vengo por lo de los turnos)",

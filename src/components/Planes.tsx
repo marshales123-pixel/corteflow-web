@@ -119,7 +119,7 @@ export default function Planes({ sufijo }: { sufijo: string }) {
                 <LinkWhatsApp
                   mensaje={`Hola Gonzalo, me interesa el plan ${plan.nombre} de CorteFlow${sufijo}`}
                   origen={`plan_${id}`}
-                  className={`mt-5 inline-flex items-center justify-center h-[52px] rounded-xl font-bold text-base ${
+                  className={`mt-5 inline-flex items-center justify-center h-[52px] rounded-xl font-bold text-base max-[349px]:text-[15px] lg:text-[15px] xl:text-base whitespace-nowrap ${
                     destacado ? "btn-ign" : "border border-humo-2 text-filo hover:bg-grafito-2"
                   }`}
                 >

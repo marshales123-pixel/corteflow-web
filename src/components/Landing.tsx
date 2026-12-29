@@ -30,7 +30,7 @@ export default function Landing({ angulo }: { angulo?: Angulo }) {
         <Hero textos={textos} />
         {turnosPrimero && <Clientes />}
         <Planilla sufijo={sufijo} />
-        <Features />
+        <Features turnosPrimero={turnosPrimero} />
         {!turnosPrimero && <Clientes />}
         <Planes sufijo={sufijo} />
         <Pasos />

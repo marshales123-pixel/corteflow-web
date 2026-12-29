@@ -37,7 +37,7 @@ export const PREGUNTAS: { q: string; a: string }[] = [
   },
   {
     q: "¿Sirve con Mercado Pago?",
-    a: "Sí. Cobrás con tu QR o tu posnet de siempre y el sistema anota con qué pagó. En el panel ves cuánto de la ganancia del mes quedó en efectivo y cuánto en Mercado Pago. Es la cuenta del mes, no el saldo de tu cuenta. Por ahora no cobra señas.",
+    a: "Sí. Cobrás con tu QR o tu posnet de siempre y el sistema anota con qué pagó. En el panel ves cuánto de la ganancia del mes quedó en efectivo y cuánto en Mercado Pago. Es la cuenta del mes, no lo que hay hoy en el cajón ni en el banco. Por ahora no cobra señas.",
   },
   {
     q: "¿Cuánto tarda en quedar andando?",

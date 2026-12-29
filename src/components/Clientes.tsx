@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { BULLDOG_URL } from "@/lib/constants";
+import Carrusel from "@/components/Carrusel";
 import HorasReserva from "@/components/HorasReserva";
 import LinkMedido from "@/components/LinkMedido";
 import MarcoCelular from "@/components/MarcoCelular";
@@ -84,23 +85,23 @@ export default function Clientes() {
           <div id="reserva" className="min-w-0">
             <h3 className="text-2xl sm:text-3xl font-extrabold leading-tight text-filo">Así reservan tus clientes</h3>
             <p className="mt-2 text-[15px] leading-snug text-humo">Grabado en The Bulldog, en noviembre de 2026.</p>
-            <ol
-              tabIndex={0}
-              aria-label="La reserva en tres pasos"
-              className="carrusel mt-[18px] -mx-4 px-4 scroll-px-4 flex gap-4 overflow-x-auto snap-x snap-mandatory sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible lg:gap-[18px]"
+            <Carrusel
+              como="ol"
+              etiqueta="La reserva en tres pasos"
+              className="mt-[18px] -mx-4 px-4 scroll-px-4 flex gap-4 overflow-x-auto snap-x snap-mandatory sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible lg:gap-[18px]"
             >
               {clips.map((c) => (
                 <li key={c.src} className="snap-start shrink-0 w-[222px] sm:w-auto">
                   <MarcoCelular cortado>
                     {/* Foto debajo del video: es lo que se ve hasta que arranca o con "reducir movimiento". */}
                     <Image src={`${c.src}.webp`} alt="" fill sizes="246px" className="object-cover object-top" />
-                    <VideoCelular src={c.src} label={c.label} />
+                    <VideoCelular src={c.src} titulo={c.titulo} label={c.label} />
                   </MarcoCelular>
                   <h4 className="border-t border-borde-2 pt-3.5 text-lg font-bold leading-snug text-filo">{c.titulo}</h4>
                   <p className="mt-1 text-humo text-[15px] leading-relaxed">{c.desc}</p>
                 </li>
               ))}
-            </ol>
+            </Carrusel>
           </div>
           <div>
             <HorasReserva />

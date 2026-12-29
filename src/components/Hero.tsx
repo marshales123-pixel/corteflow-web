@@ -9,7 +9,7 @@ import { WhatsAppIcon } from "@/components/iconos";
 const ALTO = { 1: "min-h-[1.1em] sm:min-h-0", 2: "min-h-[2.2em] sm:min-h-0" } as const;
 
 const FOTO = {
-  src: "/capturas/dueno-planilla-celu.webp",
+  src: "/capturas/planilla-coincide-celu.webp",
   alt: "Carga de la planilla del día en CorteFlow, con datos de prueba: el total calculado coincide con el del papel.",
 };
 
@@ -29,7 +29,7 @@ export default function Hero({ textos }: { textos: TextosHero }) {
         <div>
           <p className="mb-4 flex items-center gap-2 text-sm text-humo">
             <span className="w-2 h-2 rounded-full gradient-bg shrink-0" aria-hidden="true" />
-            Sistema para barberías · hecho por un dueño
+            Lo hizo Gonza, de la barbería The Bulldog
           </p>
           <h1 className="text-[31px] sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.1] text-filo">
             <span className={`block text-balance ${ALTO[textos.renglones[0]]}`}>{textos.h1[0]}</span>

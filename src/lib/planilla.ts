@@ -9,7 +9,7 @@ export type Medio = "efectivo" | "qr";
 export const BARBEROS = [
   { id: "fede", nombre: "Fede", porcentaje: 50, efectivo: 3, qr: 1 },
   { id: "lucho", nombre: "Lucho", porcentaje: 50, efectivo: 2, qr: 3 },
-  { id: "nico", nombre: "Nico", porcentaje: 45, efectivo: 4, qr: 3 },
+  { id: "nico", nombre: "Nico", porcentaje: 50, efectivo: 4, qr: 3 },
   { id: "tomi", nombre: "Tomi", porcentaje: 50, efectivo: 2, qr: 2 },
 ] as const;
 
@@ -74,31 +74,32 @@ export function faltaElDeTomi(estado: Estado): boolean {
   return tomiSinSuCorte(estado) && cajaDelSistema(estado) < CAJA_PAPEL;
 }
 
+/**
+ * Lo que dice la PANTALLA: solo cuánto falta. El sistema no sabe de quién es el corte
+ * (dice "falta cargar algo"), así que acá nunca va el nombre de un barbero.
+ */
 export function avisoDe(estado: Estado): { coincide: boolean; titulo: string; detalle: string } {
   const falta = CAJA_PAPEL - cajaDelSistema(estado);
-  const titulo =
-    falta === 0
-      ? "Coincide con el papel"
-      : falta > 0
-        ? `El papel tiene ${pesos(falta)} más`
-        : `Al papel le faltan ${pesos(-falta)}`;
-  return { coincide: falta === 0, titulo, detalle: detalleDe(estado, falta) };
+  if (falta === 0) return { coincide: true, titulo: "Coincide con el papel", detalle: "" };
+  const titulo = falta > 0 ? `El papel tiene ${pesos(falta)} más` : `Al papel le faltan ${pesos(-falta)}`;
+  return { coincide: false, titulo, detalle: "Falta cargar algo." };
 }
 
-function detalleDe(estado: Estado, falta: number): string {
+/** Lo que explica la PÁGINA, afuera de la pantalla: de quién era el corte. */
+export function explicacionDe(estado: Estado): string {
   if (estado.accion === "llena") return `En este ejemplo entran hasta ${TOPE} por casilla.`;
   if (estado.accion === "deshacer") return "Borraste el último palote.";
 
   const nuevo = sumado(estado);
-  if (!nuevo) return "Falta cargar un corte en efectivo de Tomi.";
+  if (!nuevo) return "El círculo rojo lo pusimos nosotros: ahí va el corte que falta.";
 
   const { nombre } = BARBEROS[nuevo.barbero];
   const monto = pesos(nuevo.monto);
-  if (nuevo.medio === "qr") return `Un QR no toca el cajón. ${nombre} suma ${monto}.`;
-  if (falta === 0) {
+  if (nuevo.medio === "qr") return `Un QR no toca el cajón: la caja sigue igual y ${nombre} suma ${monto}.`;
+  if (cajaDelSistema(estado) === CAJA_PAPEL) {
     return tomiSinSuCorte(estado)
-      ? `Pero era de Tomi: a ${nombre} le pagás ${monto} de más.`
-      : `Y Tomi tiene su corte: hoy gana ${pesos(ganaDe(estado, TOMI))}.`;
+      ? `La caja da, pero era de Tomi: a ${nombre} le pagás ${monto} de más.`
+      : `Era el de Tomi. Con su corte, hoy gana ${pesos(ganaDe(estado, TOMI))}.`;
   }
   // Primero se lo cargó a otro y después a Tomi: el de más es el primero.
   if (nuevo.barbero === TOMI && cortesDe(estado, TOMI, "efectivo") === BARBEROS[TOMI].efectivo + 1) {

@@ -36,7 +36,7 @@ export default function Contacto({ sufijo }: { sufijo: string }) {
             <WhatsAppIcon size={20} />
             Quiero verlo con mi barbería
           </LinkWhatsApp>
-          {SETUP_SIN_CARGO && <p className="mt-3 text-[15px] text-tinta">Hoy la puesta en marcha es gratis.</p>}
+          {SETUP_SIN_CARGO && <p className="mt-3 text-[15px] text-tinta">La puesta en marcha es gratis.</p>}
           <p className="mt-1 flex flex-wrap items-center justify-between gap-x-6 text-[15px] sm:justify-start">
             <span className="font-mono text-tinta">{WHATSAPP_VISIBLE}</span>
             <LinkMedido href={INSTAGRAM_URL} evento="click_instagram" origen="contacto" className="inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-raya-2 underline-offset-4 hover:decoration-navaja">
