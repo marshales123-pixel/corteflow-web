@@ -83,9 +83,13 @@ export default function Image() {
             >
               <span style={{ color: HUMO, fontSize: 18 }}>{PLANES[id].nombre}</span>
               <span style={{ color: FILO, fontSize: 24, fontWeight: 700 }}>{textoMensual(PLANES[id])}</span>
-              {PLANES[id].porSede && (
-                <span style={{ color: HUMO, fontSize: 16 }}>desde {PLANES[id].sedesMinimas} sedes</span>
-              )}
+              <span style={{ color: HUMO, fontSize: 16 }}>
+                {PLANES[id].porSede
+                  ? `desde ${PLANES[id].sedesMinimas} sedes`
+                  : PLANES[id].barberosMaximos
+                    ? `hasta ${PLANES[id].barberosMaximos} barberos`
+                    : "sin tope de barberos"}
+              </span>
             </div>
           ))}
         </div>

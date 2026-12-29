@@ -33,7 +33,7 @@ export const PREGUNTAS: { q: string; a: string }[] = [
   },
   {
     q: "¿Mis barberos ven cuánto gana el negocio?",
-    a: "No. La ganancia del mes y los sueldos de los demás los ven solo el dueño y el encargado. Cada barbero ve sus turnos y cuánto lleva ganado él hoy, y vos elegís si ve solo lo suyo o toda la agenda.",
+    a: "No. La ganancia del mes la ve solo el dueño. El encargado ve la caja y los gastos de su sede. Cada barbero ve sus turnos y cuánto lleva ganado él hoy, y vos elegís si ve solo lo suyo o también la agenda y la caja del día de la sede.",
   },
   {
     q: "¿Emite facturas?",
