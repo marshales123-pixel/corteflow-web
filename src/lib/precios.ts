@@ -25,12 +25,14 @@ export type Plan = {
   /** Mensualidad en USD. En Multi-Sucursal es POR SEDE. */
   mensual: number;
   porSede: boolean;
-  /** Sedes mínimas del plan. Multi-Sucursal arranca en 2: con 1 sede es el Profesional. */
+  /** Sedes mínimas del plan. Multi-Sucursal arranca en 2: con 1 sede es Básico o Profesional. */
   sedesMinimas: number;
+  /** Tope de barberos del plan. Sin valor, no tiene tope. */
+  barberosMaximos?: number;
 };
 
 export const PLANES: Record<PlanId, Plan> = {
-  basico: { id: "basico", nombre: "Básico", setup: 100, mensual: 40, porSede: false, sedesMinimas: 1 },
+  basico: { id: "basico", nombre: "Básico", setup: 100, mensual: 30, porSede: false, sedesMinimas: 1, barberosMaximos: 5 },
   profesional: { id: "profesional", nombre: "Profesional", setup: 150, mensual: 60, porSede: false, sedesMinimas: 1 },
   // USD 50 por sede, desde 2 sedes (USD 100/mes): así nunca sale más barato que el
   // Profesional, que es para una sola sede.
@@ -48,7 +50,7 @@ export function usd(monto: number): string {
   return `USD ${monto}`;
 }
 
-/** "USD 40/mes" o "USD 50/mes por sede". */
+/** "USD 60/mes" o "USD 50/mes por sede". */
 export function textoMensual(plan: Plan): string {
   return plan.porSede ? `${usd(plan.mensual)}/mes por sede` : `${usd(plan.mensual)}/mes`;
 }

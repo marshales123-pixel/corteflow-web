@@ -239,7 +239,7 @@ const bloques: Bloque[] = [
       {
         icon: RefreshCw,
         title: "Las mejoras te llegan solas",
-        desc: "El sistema se actualiza sin que hagas nada y sin pagar de más.",
+        desc: "El sistema se actualiza sin que hagas nada, y las mejoras de tu plan no se cobran aparte.",
       },
     ],
   },

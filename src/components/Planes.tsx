@@ -4,26 +4,15 @@ import LinkWhatsApp from "@/components/LinkWhatsApp";
 
 const contenido: Record<PlanId, { desc: string; features: string[] }> = {
   basico: {
-    desc: "Para arrancar: tu web y los turnos online de una sede.",
+    desc: "Para una sede chica: tu web, los turnos, la caja y los sueldos.",
     features: [
-      "1 sede",
-      "Tu web con tu marca y página para Google",
-      "Turnos online en 4 pasos, a cualquier hora",
-      "Agenda por barbero",
-      "\"Mis turnos\": el cliente cancela o cambia solo",
-      "Reserva para dos y corte de cumpleaños",
-      "El turno en el calendario del cliente",
-      "Google Analytics y Search Console",
-    ],
-  },
-  profesional: {
-    desc: "Para una sede: todo lo del Básico más la caja, los sueldos y los clientes que vuelven.",
-    features: [
-      "1 sede",
-      "Todo el plan Básico",
+      `1 sede, hasta ${PLANES.basico.barberosMaximos} barberos`,
+      "Tu web con tu marca y turnos online",
       "Planilla del día en una sola pantalla, y lista para imprimir",
       "Cierre del día y arqueo de caja",
       "Sueldos, comisiones, adelantos y préstamos",
+      "Agenda por barbero",
+      "\"Mis turnos\": el cliente cancela o cambia solo",
       "La ganancia separada en efectivo y Mercado Pago",
       "Precio de lista y descuento en efectivo, también por día",
       "Productos con stock, en el local y en tu web",
@@ -31,6 +20,14 @@ const contenido: Record<PlanId, { desc: string; features: string[] }> = {
       "Tus barberos, desde el celu",
       "Tarjeta del cliente con sellos o puntos",
       "\"Les toca volver\", reseñas y estadísticas",
+    ],
+  },
+  profesional: {
+    desc: "Para una sede grande: todo lo del Básico, sin tope de barberos.",
+    features: [
+      "1 sede, sin tope de barberos",
+      "Todo el plan Básico",
+      "Tu dirección web incluida (tubarberia.com.ar)",
     ],
   },
   multi: {
@@ -48,12 +45,11 @@ const contenido: Record<PlanId, { desc: string; features: string[] }> = {
 
 const DESTACADO: PlanId = "profesional";
 
-// Orden del celu, que es también el del teclado y el del lector de pantalla: el recomendado
-// primero. En la compu las tarjetas van Básico, Profesional, Multi.
+// De menor a mayor, en el celu y en la compu: el plan se elige por barberos y sedes, y traen lo mismo.
 const orden: { id: PlanId; clase: string }[] = [
-  { id: "profesional", clase: "lg:order-2" },
-  { id: "basico", clase: "lg:order-1" },
-  { id: "multi", clase: "lg:order-3" },
+  { id: "basico", clase: "" },
+  { id: "profesional", clase: "" },
+  { id: "multi", clase: "" },
 ];
 
 function Lista({ items }: { items: string[] }) {
@@ -82,7 +78,7 @@ export default function Planes({ sufijo }: { sufijo: string }) {
       />
 
       <div className="relative max-w-6xl mx-auto">
-        <TituloSeccion etiqueta="Planes y precios" titulo="Elegí el que va con tu barbería" bajada="Pagás por sucursal: sin cargo por barbero ni comisión por reserva o por cliente nuevo. Sin permanencia, sin sorpresas." />
+        <TituloSeccion etiqueta="Planes y precios" titulo="Elegí el que va con tu barbería" bajada="Precio fijo por mes, sin comisión por reserva ni por cliente nuevo. Sin permanencia, sin sorpresas." />
 
         <div data-cta className="grid lg:grid-cols-3 gap-6 items-start max-w-2xl lg:max-w-none">
           {orden.map(({ id, clase }) => {
@@ -102,8 +98,8 @@ export default function Planes({ sufijo }: { sufijo: string }) {
               >
                 {destacado && (
                   <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-                    <span className="px-4 py-1 rounded-full btn-ign font-mono text-xs font-medium tracking-wide shadow-lg">
-                      RECOMENDADO
+                    <span className="inline-block whitespace-nowrap px-4 py-1 rounded-full btn-ign font-mono text-xs font-medium tracking-wide shadow-lg">
+                      SIN TOPE DE BARBEROS
                     </span>
                   </div>
                 )}
@@ -157,7 +153,7 @@ export default function Planes({ sufijo }: { sufijo: string }) {
               Contanos cuántos barberos y sedes tenés y te decimos.
             </LinkWhatsApp>
           </p>
-          <p>Las mejoras nuevas te llegan sin pagar de más.</p>
+          <p>Cuenta como barbero todo el que corta y tiene agenda. En el Básico, la dirección web (tubarberia.com.ar) la registrás y la pagás vos. Las mejoras de tu plan te llegan sin pagar de más.</p>
         </div>
       </div>
 

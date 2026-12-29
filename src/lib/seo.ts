@@ -60,7 +60,7 @@ export function jsonLd() {
             name: `Plan ${p.nombre}`,
             description: p.porSede
               ? `${textoMensual(p)}, desde ${p.sedesMinimas} sedes (${usd(mensualMinimo(p))}/mes)`
-              : textoMensual(p),
+              : `${textoMensual(p)}, una sede${p.barberosMaximos ? `, hasta ${p.barberosMaximos} barberos` : ", sin tope de barberos"}`,
             price: String(mensualMinimo(p)),
             priceCurrency: "USD",
             priceSpecification: {
