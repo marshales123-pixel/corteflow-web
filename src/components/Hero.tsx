@@ -25,7 +25,7 @@ export default function Hero({ textos }: { textos: TextosHero }) {
             "radial-gradient(ellipse 60% 45% at 75% 45%, color-mix(in srgb, var(--ign-1) 10%, transparent) 0%, transparent 70%)",
         }}
       />
-      <div className="relative z-10 mx-auto w-full max-w-6xl grid lg:grid-cols-[1.35fr_1fr] gap-8 lg:gap-12 items-center">
+      <div className="relative z-10 mx-auto w-full max-w-6xl grid lg:grid-cols-[1.1fr_1fr] gap-8 lg:gap-12 items-center">
         <div>
           <p className="mb-4 flex items-center gap-2 text-sm text-humo">
             <span className="w-2 h-2 rounded-full gradient-bg shrink-0" aria-hidden="true" />
@@ -61,8 +61,19 @@ export default function Hero({ textos }: { textos: TextosHero }) {
             </a>
           </p>
         </div>
-        <div className="hero-foto flex justify-center lg:justify-end">
-          <MarcoCelular className="w-[272px] sm:w-[290px]">
+        <div className={`hero-foto relative flex ${textos.foto ? "justify-center" : "justify-end sm:justify-center"} lg:justify-end`}>
+          {!textos.foto && (
+            <Image
+              src="/capturas/planilla-papel.webp"
+              alt="La planilla de papel de ese día, a birome: los cortes de cada barbero con palotes y la caja total, $177.400."
+              width={800}
+              height={836}
+              sizes="(min-width: 640px) 360px, 270px"
+              loading="eager"
+              className="absolute left-2.5 sm:left-[calc(50%-300px)] lg:left-0 top-9 lg:top-24 w-[270px] sm:w-[360px] h-auto -rotate-5 rounded-[3px] shadow-[0_24px_60px_-12px_#000]"
+            />
+          )}
+          <MarcoCelular className={textos.foto ? "w-[272px] sm:w-[290px]" : "shadow-[-16px_12px_44px_-6px_rgb(0_0_0/0.6)]! w-[216px] sm:w-[290px] sm:translate-x-24 lg:translate-x-0"}>
             <Image
               src={foto.src}
               alt={foto.alt}

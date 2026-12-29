@@ -40,7 +40,7 @@ Esta web presenta el producto, los planes y permite que barberías interesadas c
 
 **Precios:** la ÚNICA fuente es `src/lib/precios.ts` (planes, setup, flag `SETUP_SIN_CARGO`). De ahí salen las tarjetas de Planes, la meta description, la imagen para compartir y el JSON-LD. Hoy: Básico USD 40/mes, Profesional USD 60/mes (1 sede), Multi-Sucursal USD 40/mes por sede **desde 2 sedes** (así nunca sale más barato que el Profesional); setup de lista 100/150/200, hoy sin cargo (sin fecha ni cupo: nunca escribir "por tiempo limitado"). Se cobra por sede: sin cargo por barbero ni comisión por reserva.
 
-**The Bulldog:** es el caso real (3 sedes: Olivos, Palermo, Belgrano). Se cuenta como "nació en The Bulldog / lo usamos todos los días". Nada de testimonios ni cifras inventadas. **Las dos cifras de la página** (sección "De dónde sale", siempre con su período): 866 reservas online de las 3 sedes, creadas del 01/11 al 26/12/2026, y "más de 1 de cada 4 con la barbería cerrada" (242 con la sede cerrada según su horario = 27,9 %; 247 entre las 20 y las 10 h = 28,5 %). Medido en el sistema de The Bulldog el 28/12/2026. No comparar sedes entre sí. Si se vuelve a medir, cambiar número y período juntos (`Clientes.tsx` y el `turnos` de `lib/angulos.ts`).
+**The Bulldog:** es el caso real (3 sedes: Olivos, Palermo, Belgrano). Se cuenta como "nació en The Bulldog / lo usamos todos los días". Nada de testimonios ni cifras inventadas. **Las cifras de la página** (sección "De dónde sale", medidas en su sistema el 29/12/2026): 1.650 clientes activos con teléfono distinto ("+1.600"), 2.103 reservas online desde el 15/06/2026 ("+2.000"), 9 barberos en 3 sedes, y las horas de 888 reservas online creadas del 01/11 al 28/12/2026 (254 entre las 20 y las 10 h = 28,6 %). **No publicar el total de cortes ni los cortes por mes:** con el precio de su web, cualquiera saca cuánto factura. No comparar sedes entre sí. Si se vuelve a medir, cambiar número y fecha juntos (`Clientes.tsx`, `HorasReserva.tsx` y el `turnos` de `lib/angulos.ts`).
 
 ## Identidad visual — Brand Book CorteFlow v1.0
 
@@ -99,10 +99,10 @@ Cercano y directo. Le habla al dueño de la barbería, no al programador.
 
 `Landing` es la página entera; la usan la home (`src/app/page.tsx`) y las versiones por anuncio.
 
-1. `Header` (celu: logo + "Planes"; compu: menú + botón) y `Hero` — título, un botón, el "desde USD…" y la captura de la planilla con la caja en verde
+1. `Header` (celu: logo + "Planes"; compu: menú + botón) y `Hero` — título, un botón, el "desde USD…" la planilla de papel dibujada y, encima, la captura con la caja en verde (`?a=turnos` va sin el papel)
 2. `Producto` (`#asi-se-ve`) — 3 VIDEOS de la reserva, `Dueno` (`#lo-que-ves-vos`: cierre, ganancia y barbero en el celu; en la compu también la planilla) y `CtaMedio`
 3. `Features` (`#funcionalidades`) — 4 `<details>` cerrados, "La caja cuadra" primero
-4. `Clientes` (The Bulldog, con las dos cifras) · 5. `Planes` · 6. `Pasos` · 7. `FAQ` (misma lista que el JSON-LD: `src/lib/faq.ts`) · 8. `Contacto` + `Footer`
+4. `Clientes` (The Bulldog: tres cifras y `HorasReserva`, a qué hora entran las reservas) · 5. `Planes` · 6. `Pasos` · 7. `FAQ` (misma lista que el JSON-LD: `src/lib/faq.ts`) · 8. `Contacto` + `Footer`
 9. `BarraDemo` — barra fija del celu y la tablet: aparece solo cuando ningún `[data-cta]` está en pantalla. **Todo botón grande de WhatsApp nuevo va dentro de un contenedor con `data-cta`.**
 
 "El problema" se sacó a propósito (dic 2026): el dolor ya lo pone el anuncio y alejaba el producto y los precios.
@@ -113,7 +113,7 @@ Cercano y directo. Le habla al dueño de la barbería, no al programador.
 
 **Videos:** grabados con Playwright en `thebulldogbarbershop.com/reservar` en noviembre de 2026 (390×844, dpr 2, capturas de pantalla en bucle; `recordVideo` graba a 1x). NUNCA confirmar una reserva al grabar (bloquear `crear-turno` con `page.route`). `VideoCelular.tsx` no baja nada hasta que el video entra en pantalla, elige MP4 (H.264) o WebM según el navegador, se pausa al salir y con "reducir movimiento" queda la foto de abajo.
 
-**Capturas del dueño (`public/capturas/`):** el sistema real (`barbershop-ms`) corriendo en local contra una base falsa: barbería, barberos y montos INVENTADOS, acento naranja, nada dorado, y ninguna dice "recargo" (es "precio de lista"). Nunca capturar la base de un cliente. `dueno-{planilla,cierre,ganancia,barbero}-celu.webp` (780×1688) y `dueno-{planilla,cierre}-compu.webp` (2000×1250, sin el menú lateral), WebP calidad 80. Al celu nunca se le muestra una captura de compu achicada. `cliente-reserva-celu.webp` es la foto del hero de `?a=turnos`. `public/screenshots/bulldog-web.jpg` (28/12/2026) sí es la web pública de The Bulldog.
+**Capturas del dueño (`public/capturas/`):** el sistema real (`barbershop-ms`) corriendo en local contra una base falsa: barbería, barberos y montos INVENTADOS, acento naranja, nada dorado, y ninguna dice "recargo" (es "precio de lista"). Nunca capturar la base de un cliente. `dueno-{planilla,cierre,ganancia,barbero}-celu.webp` (780×1688) y `dueno-{planilla,cierre}-compu.webp` (2000×1250, sin el menú lateral), WebP calidad 80. Al celu nunca se le muestra una captura de compu achicada. `cliente-reserva-celu.webp` es la foto del hero de `?a=turnos`. `planilla-papel.webp` es la planilla dibujada del hero: tiene que coincidir con `dueno-planilla-celu.webp` (barberos, 21 cortes, caja de $177.400); si cambia una, cambia la otra. `public/screenshots/bulldog-web.jpg` (28/12/2026) sí es la web pública de The Bulldog.
 
 **Medición (gratis, sin cuentas ni cookies):**
 - Todo botón de WhatsApp es un `LinkWhatsApp` (`mensaje` + `origen`): cada uno lleva un texto distinto. Con `?a=` se suma "(vengo por lo de…)" y, si el link trae `utm_content` (o `utm_campaign`), "(ref: r2-sueldos)" (`src/lib/campania.ts`: a-z 0-9 - _, 40 como máximo, en memoria). Así se sabe en el chat de qué publicación vino.

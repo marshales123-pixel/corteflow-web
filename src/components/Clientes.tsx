@@ -1,15 +1,18 @@
 import Image from "next/image";
 import { BULLDOG_URL } from "@/lib/constants";
+import HorasReserva from "@/components/HorasReserva";
 import LinkMedido from "@/components/LinkMedido";
 import MarcoNavegador from "@/components/MarcoNavegador";
 import TituloSeccion from "@/components/TituloSeccion";
 
-// Medido en el sistema de The Bulldog el 28/12/2026: reservas online creadas del 01/11 al
-// 26/12/2026: 866. Con la sede cerrada según su propio horario (domingos incluidos): 242 (27,9 %).
-// Entre las 20 y las 10 h: 247 (28,5 %).
+// Medido en el sistema de The Bulldog el 29/12/2026: 1.650 clientes activos con teléfono distinto;
+// 2.103 reservas online creadas desde el 15/06/2026; 9 barberos activos en 3 sedes.
+// NO publicar el total de cortes ni los cortes por mes: con el precio de su web, cualquiera saca
+// cuánto factura. Tampoco comparar sedes entre sí.
 const datos = [
-  { valor: "Más de 1 de cada 4", texto: "reservas online entra con la barbería cerrada" },
-  { valor: "866 reservas online", texto: "en menos de dos meses, entre las 3 sedes" },
+  { valor: "+1.600", texto: "clientes en la base" },
+  { valor: "+2.000", texto: "reservas online desde junio" },
+  { valor: "9", texto: "barberos en 3 sedes" },
 ];
 
 export default function Clientes() {
@@ -23,29 +26,37 @@ export default function Clientes() {
             bajada={
               <>
                 Tres sedes en <strong className="text-filo font-medium">Olivos, Palermo y Belgrano</strong>. Ahí lo
-                usamos todos los días para los turnos, la caja y los sueldos, y cada mejora se prueba primero ahí. Hay
-                sedes donde cada barbero cobra desde su celu y otra donde se carga todo desde el mostrador: funciona de
-                las dos formas.
+                usamos todos los días para los turnos, la caja y los sueldos, y cada mejora se prueba primero ahí.
+                <span className="hidden sm:inline">
+                  {" "}
+                  Hay sedes donde cada barbero cobra desde su celu y otra donde se carga todo desde el mostrador:
+                  funciona de las dos formas.
+                </span>
               </>
             }
           />
-          <dl className="grid grid-cols-2 gap-6 border-t border-borde-2 pt-5">
-            {datos.map(({ valor, texto }) => (
-              <div key={valor} className="flex flex-col-reverse justify-end">
-                <dt className="mt-1 text-sm text-humo leading-snug">{texto}</dt>
-                <dd className="font-mono text-xl sm:text-2xl text-filo leading-snug text-balance">{valor}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-4 text-sm text-humo">Reservas online de las 3 sedes de The Bulldog, del 1/11 al 26/12/2026.</p>
+          <LinkMedido href={BULLDOG_URL} evento="click_ver_bulldog" origen="clientes" className="-mt-3 lg:-mt-6 inline-flex items-center gap-1 min-h-11 text-flama font-semibold hover:underline underline-offset-4">
+            Ver la web de The Bulldog <span aria-hidden="true">→</span>
+          </LinkMedido>
         </div>
-        <div>
+        <div className="hidden lg:block">
           <MarcoNavegador direccion="thebulldogbarbershop.com">
             <Image src="/screenshots/bulldog-web.jpg" alt="Web de The Bulldog Barber Shop hecha con CorteFlow: su marca, sus colores y el botón Reservar turno." fill sizes="(min-width: 1024px) 590px, 100vw" className="object-cover object-top" />
           </MarcoNavegador>
-          <LinkMedido href={BULLDOG_URL} evento="click_ver_bulldog" origen="clientes" className="mt-2 inline-flex items-center gap-1 min-h-11 text-flama font-semibold hover:underline underline-offset-4">
-            Ver la web de The Bulldog <span aria-hidden="true">→</span>
-          </LinkMedido>
+        </div>
+        <dl className="lg:col-span-2 grid grid-cols-3 gap-4 sm:gap-8 border-y border-borde-2 py-5 sm:py-7">
+          {datos.map(({ valor, texto }) => (
+            <div key={texto} className="flex flex-col-reverse justify-end">
+              <dt className="mt-1 text-[15px] sm:text-lg text-humo leading-snug">{texto}</dt>
+              <dd className="font-heading font-extrabold text-[28px] sm:text-5xl lg:text-6xl text-filo leading-none tracking-tight">{valor}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="lg:col-span-2">
+          <HorasReserva />
+          <p className="mt-4 text-[15px] text-humo">
+            Datos de The Bulldog al 29/12/2026. Horas: 888 reservas online, del 1/11 al 28/12.
+          </p>
         </div>
       </div>
     </section>
