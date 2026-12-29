@@ -62,7 +62,7 @@ export const ANGULOS: Record<Angulo, TextosHero & { sufijo: string }> = {
     h1: ["Tus clientes reservan solos.", "Aunque esté cerrado."],
     renglones: [2, 1],
     bajada:
-      "Un sistema con tu web y tu marca: reservan en 4 pasos, a cualquier hora. En The Bulldog, más de 1 de cada 4 reservas online entra entre las 8 de la noche y las 10 de la mañana.",
+      "Un sistema con tu web y tu marca: reservan en 4 pasos, a cualquier hora. En The Bulldog, más de 1 de cada 4 reservas online se saca entre las 8 de la noche y las 10 de la mañana.",
     cta: "Quiero mi web con turnos",
     whatsapp: "Hola Gonzalo, vengo por lo de los turnos online y quiero ver CorteFlow con mi barbería",
     sufijo: " (vengo por lo de los turnos)",
