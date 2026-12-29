@@ -109,7 +109,7 @@ const bloques: Bloque[] = [
       {
         icon: Globe,
         title: "Tu web, con tu marca",
-        desc: "Tu nombre, tus colores y tus fotos, en su propia dirección (tubarberia.com), con una página por sucursal para salir en Google. CorteFlow aparece solo en una firma chiquita al pie.",
+        desc: "Tu nombre, tus colores y tus fotos, en su propia dirección (incluida desde el plan Profesional), con una página por sucursal para salir en Google. CorteFlow aparece solo en una firma chiquita al pie.",
       },
       {
         icon: CalendarCheck,
