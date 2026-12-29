@@ -3,7 +3,7 @@ import { PLANES, ORDEN_PLANES, SETUP_SIN_CARGO, textoMensual } from "@/lib/preci
 
 // Se genera una sola vez en el build (sin runtime edge). Los precios salen de
 // lib/precios.ts, la misma fuente que la página y el JSON-LD.
-export const alt = "CorteFlow: sistema para barberías. Tu caja, igual a tu planilla.";
+export const alt = "CorteFlow: sistema para barberías. Pasás la planilla y la caja y los sueldos se calculan solos.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -64,7 +64,7 @@ export default function Image() {
         </div>
 
         <div style={{ display: "flex", fontSize: 34, color: FILO, marginTop: 24, textAlign: "center" }}>
-          Tu caja, igual a tu planilla. Sueldos y turnos, solos.
+          Pasás la planilla. La caja y los sueldos se calculan solos.
         </div>
 
         <div style={{ display: "flex", gap: 18, marginTop: 44 }}>
@@ -95,7 +95,7 @@ export default function Image() {
         </div>
 
         {SETUP_SIN_CARGO && (
-          <div style={{ display: "flex", marginTop: 22, color: "#34d399", fontSize: 22 }}>Hoy el setup va sin cargo</div>
+          <div style={{ display: "flex", marginTop: 22, color: "#34d399", fontSize: 22 }}>Hoy la puesta en marcha es gratis</div>
         )}
       </div>
     ),

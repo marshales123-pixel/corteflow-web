@@ -4,17 +4,17 @@ const pasos = [
   {
     numero: "01",
     titulo: "Nos escribís por WhatsApp",
-    desc: "Nos contás cómo es tu barbería: cuántos barberos, qué servicios, precios y horarios. Con una charla corta alcanza.",
+    desc: "Nos contás cuántos son, los precios, los horarios y cómo pagás los sueldos.",
   },
   {
     numero: "02",
-    titulo: "Te lo dejamos funcionando",
-    desc: "Cargamos barberos, servicios, precios, horarios y sucursales, armamos tu web y te mostramos cómo se usa.",
+    titulo: "Cargamos tu barbería",
+    desc: "Barberos, servicios, precios, horarios y sedes. Armamos tu web y te mostramos cómo se usa.",
   },
   {
     numero: "03",
-    titulo: "Arrancás con lo que ya hacés",
-    desc: "Compartís el link para que reserven solos y a la noche pasás la planilla de siempre. No hay que cambiar la forma de trabajar.",
+    titulo: "Seguís con tu planilla",
+    desc: "Tus barberos anotan como siempre y a la noche la pasa una sola persona. El link para reservar lo compartís cuando quieras.",
   },
 ];
 
@@ -22,7 +22,7 @@ export default function Pasos() {
   return (
     <section className="relative py-10 sm:py-20 lg:py-24 px-4 sm:px-6 overflow-hidden">
       <div className="max-w-6xl mx-auto">
-        <TituloSeccion etiqueta="Cómo funciona" titulo="Te lo dejamos funcionando nosotros" bajada="No necesitás saber nada de tecnología. Nosotros nos encargamos de todo." />
+        <TituloSeccion etiqueta="Cómo funciona" titulo="Te lo dejamos cargado nosotros" bajada="Con tu logo, tus precios y el porcentaje de cada barbero. No hace falta saber de computadoras." />
 
         <ol className="relative grid sm:grid-cols-3 gap-8">
           {pasos.map(({ numero, titulo, desc }) => (

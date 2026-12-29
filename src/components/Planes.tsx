@@ -1,20 +1,20 @@
 import TituloSeccion from "@/components/TituloSeccion";
-import { PLANES, SETUP_SIN_CARGO, usd, type PlanId } from "@/lib/precios";
+import { mensualMinimo, PLANES, SETUP_SIN_CARGO, usd, type PlanId } from "@/lib/precios";
 import LinkWhatsApp from "@/components/LinkWhatsApp";
 
 const contenido: Record<PlanId, { desc: string; features: string[] }> = {
   basico: {
-    desc: "Para una sede chica: tu web, los turnos, la caja y los sueldos.",
+    desc: `Una sede de hasta ${PLANES.basico.barberosMaximos} barberos. Trae todo: caja, sueldos, web y turnos.`,
     features: [
-      `1 sede, hasta ${PLANES.basico.barberosMaximos} barberos`,
-      "Tu web con tu marca y turnos online",
-      "Planilla del día en una sola pantalla, y lista para imprimir",
-      "Cierre del día y arqueo de caja",
+      "Pasás la planilla y te avisa si el efectivo no da",
       "Sueldos, comisiones, adelantos y préstamos",
+      "Precio de lista y descuento en efectivo, también por día",
+      "La ganancia separada en efectivo y Mercado Pago",
+      "Tu web con tu marca y turnos online",
+      "Cierre del día, contando el efectivo",
+      "La planilla del día, lista para imprimir",
       "Agenda por barbero",
       "\"Mis turnos\": el cliente cancela o cambia solo",
-      "La ganancia separada en efectivo y Mercado Pago",
-      "Precio de lista y descuento en efectivo, también por día",
       "Productos con stock, en el local y en tu web",
       "Cuánto facturó cada monotributo",
       "Tus barberos, desde el celu",
@@ -23,17 +23,12 @@ const contenido: Record<PlanId, { desc: string; features: string[] }> = {
     ],
   },
   profesional: {
-    desc: "Para una sede grande: todo lo del Básico, sin tope de barberos.",
-    features: [
-      "1 sede, sin tope de barberos",
-      "Todo el plan Básico",
-      "Tu dirección web incluida (tubarberia.com.ar)",
-    ],
+    desc: `Una sede con ${(PLANES.basico.barberosMaximos ?? 0) + 1} barberos o más.`,
+    features: ["Todo el plan Básico, sin tope de barberos", "Tu dirección web incluida (tubarberia.com.ar)"],
   },
   multi: {
-    desc: "Para barberías con varias sedes o franquicias. Todo el Profesional en cada sede.",
+    desc: `De ${PLANES.multi.sedesMinimas} sedes en adelante, o franquicias. Con ${PLANES.multi.sedesMinimas} son ${usd(mensualMinimo(PLANES.multi))} por mes.`,
     features: [
-      `Desde ${PLANES.multi.sedesMinimas} sedes`,
       "Todo el plan Profesional en cada sede",
       "Ves todas tus sedes juntas o de a una",
       "Sabés qué sede no cargó el día",
@@ -78,7 +73,7 @@ export default function Planes({ sufijo }: { sufijo: string }) {
       />
 
       <div className="relative max-w-6xl mx-auto">
-        <TituloSeccion etiqueta="Planes y precios" titulo="Elegí el que va con tu barbería" bajada="Precio fijo por mes, sin comisión por reserva ni por cliente nuevo. Sin permanencia, sin sorpresas." />
+        <TituloSeccion etiqueta="Planes y precios" titulo="El mismo sistema en los tres" bajada="Elegís por barberos y sedes. Pagás en pesos, al dólar oficial. Sin comisión por reserva y sin permanencia." />
 
         <div data-cta className="grid lg:grid-cols-3 gap-6 items-start max-w-2xl lg:max-w-none">
           {orden.map(({ id, clase }) => {
@@ -105,17 +100,17 @@ export default function Planes({ sufijo }: { sufijo: string }) {
                 )}
 
                 <h3 className="text-filo font-extrabold text-xl">{plan.nombre}</h3>
-                <p className="mt-1 text-humo text-[15px] leading-snug lg:min-h-[4.1rem]">{c.desc}</p>
+                <p className="mt-1 text-humo text-[15px] leading-snug lg:min-h-[4.1rem] xl:min-h-[2.6rem]">{c.desc}</p>
                 <p className="mt-4 flex items-baseline gap-2">
                   <span className="font-mono font-medium text-4xl text-filo">{usd(plan.mensual)}</span>
-                  <span className="text-humo text-[15px]">{plan.porSede ? `/mes por sede, desde ${plan.sedesMinimas}` : "/mes"}</span>
+                  <span className="text-humo text-[15px]">{plan.porSede ? "/mes por sede" : "/mes"}</span>
                 </p>
                 <p className="mt-2 text-[15px] text-humo">
-                  Setup{" "}
+                  Puesta en marcha{" "}
                   {SETUP_SIN_CARGO ? (
                     <>
                       <s className="font-mono" aria-label={`de lista ${usd(plan.setup)}`}>{usd(plan.setup)}</s>{" "}
-                      <span className="text-ok font-medium">sin cargo</span>
+                      <span className="text-ok font-medium">gratis</span>
                     </>
                   ) : (
                     <span className="font-mono text-filo">{usd(plan.setup)}</span>
@@ -128,7 +123,7 @@ export default function Planes({ sufijo }: { sufijo: string }) {
                     destacado ? "btn-ign" : "border border-humo-2 text-filo hover:bg-grafito-2"
                   }`}
                 >
-                  Consultar por {plan.nombre}
+                  Preguntar por el {plan.nombre}
                 </LinkWhatsApp>
                 <Lista items={visibles} />
                 {ocultas.length > 0 && (
@@ -153,7 +148,7 @@ export default function Planes({ sufijo }: { sufijo: string }) {
               Contanos cuántos barberos y sedes tenés y te decimos.
             </LinkWhatsApp>
           </p>
-          <p>Cuenta como barbero todo el que corta y tiene agenda. En el Básico, la dirección web (tubarberia.com.ar) la registrás y la pagás vos. Las mejoras de tu plan te llegan sin pagar de más.</p>
+          <p>Cuenta como barbero todo el que corta y tiene agenda. En el Básico, la dirección web (tubarberia.com.ar) la registrás y la pagás vos.</p>
         </div>
       </div>
 

@@ -22,6 +22,15 @@
   --glow: rgba(244, 92, 36, 0.55); /* resplandor cálido */
   --ok: #34d399;          /* semántico, éxito/confirmado */
 
+  /* Papel: la segunda superficie. Solo en la planilla que se toca, las preguntas y el contacto.
+     Sobre papel no va texto en --flama (3,1:1): el naranja queda en el botón. */
+  --papel: #f8f7f3;       /* fondo (el mismo de planilla-papel.webp) */
+  --raya: #cbd6e2;        /* líneas de la planilla */
+  --raya-2: #b9c6d4;      /* líneas entre preguntas */
+  --birome: #22409a;      /* palotes, letra a mano y foco sobre papel */
+  --tinta: #57524b;       /* texto secundario sobre papel */
+  --correccion: #c3262e;  /* círculo del palote que falta y "+" de las preguntas */
+
   /* Aliases retrocompatibles */
   --brand-red: var(--ign-1);
   --brand-orange: var(--ign-2);
@@ -47,16 +56,47 @@
   --color-glow: var(--glow);
   --color-ok: var(--ok);
 
+  --color-papel: var(--papel);
+  --color-raya: var(--raya);
+  --color-raya-2: var(--raya-2);
+  --color-birome: var(--birome);
+  --color-tinta: var(--tinta);
+  --color-correccion: var(--correccion);
+
+  /* Planilla: el palote nuevo se traza y el monto que cambia se prende. Solo como respuesta a un toque. */
+  --animate-trazo: trazo 0.22s ease-out;
+  --animate-prendio: prendio 0.9s ease-out;
+
   /* Tipografía */
   --font-sans: var(--font-dm-sans);
   --font-heading: var(--font-sora);
   --font-mono: var(--font-jetbrains-mono);
 }
 
+@keyframes trazo {
+  from {
+    stroke-dashoffset: 44;
+  }
+}
+@keyframes prendio {
+  from {
+    background-color: rgb(52 211 153 / 0.28);
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+/* Sin palabras sueltas en el último renglón. En `base`, para que `text-balance` le gane. */
+@layer base {
+  p,
+  li,
+  summary {
+    text-wrap: pretty;
+  }
 }
 
 h1,
@@ -96,11 +136,14 @@ h6 {
   color: var(--flama);
 }
 
-/* Foco visible en fondo oscuro (teclado). */
+/* Foco visible (teclado): naranja sobre oscuro, birome sobre papel. */
 :focus-visible {
   outline: 2px solid var(--flama);
   outline-offset: 3px;
   border-radius: 6px;
+}
+.papel :focus-visible {
+  outline-color: var(--birome);
 }
 
 /* FAQ con <details>: sin el triángulo del navegador, con un "+" propio que gira. */

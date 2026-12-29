@@ -26,7 +26,7 @@ export default function HorasReserva() {
         <span className="flex-10 flex items-center gap-2"><i className="w-3 h-3 rounded-[3px] bg-humo-2" />De 10 a 20</span>
         <span className="flex-14 flex items-center gap-2 pl-px"><i className="w-3 h-3 rounded-[3px] bg-flama" />De 20 a 10</span>
       </div>
-      <ol className="horas mt-3 h-28 sm:h-44 flex items-stretch border-b border-borde-2">
+      <ol className="horas mt-3 h-28 sm:h-44 lg:h-[300px] flex items-stretch border-b border-borde-2">
         {HORAS.map((h) => (
           <li key={h} className="group relative flex-1 flex items-end px-px">
             <span className="sr-only">{`A las ${h}: ${POR_HORA[h]} reservas`}</span>
