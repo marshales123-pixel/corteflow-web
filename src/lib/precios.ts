@@ -32,9 +32,9 @@ export type Plan = {
 export const PLANES: Record<PlanId, Plan> = {
   basico: { id: "basico", nombre: "Básico", setup: 100, mensual: 40, porSede: false, sedesMinimas: 1 },
   profesional: { id: "profesional", nombre: "Profesional", setup: 150, mensual: 60, porSede: false, sedesMinimas: 1 },
-  // USD 40 por sede, desde 2 sedes (USD 80/mes): así nunca sale más barato que el
+  // USD 50 por sede, desde 2 sedes (USD 100/mes): así nunca sale más barato que el
   // Profesional, que es para una sola sede.
-  multi: { id: "multi", nombre: "Multi-Sucursal", setup: 200, mensual: 40, porSede: true, sedesMinimas: 2 },
+  multi: { id: "multi", nombre: "Multi-Sucursal", setup: 200, mensual: 50, porSede: true, sedesMinimas: 2 },
 };
 
 export const ORDEN_PLANES: PlanId[] = ["basico", "profesional", "multi"];
@@ -48,7 +48,7 @@ export function usd(monto: number): string {
   return `USD ${monto}`;
 }
 
-/** "USD 40/mes" o "USD 40/mes por sede". */
+/** "USD 40/mes" o "USD 50/mes por sede". */
 export function textoMensual(plan: Plan): string {
   return plan.porSede ? `${usd(plan.mensual)}/mes por sede` : `${usd(plan.mensual)}/mes`;
 }
